@@ -34,7 +34,7 @@
     "react-dom": "^19.3.1",
     "react-dropzone": "^20.2.0",
     "react-toastify": "^11.2.0",
-    "scrivito": "^1.65.0",
+    "scrivito": "file:../scrivito_js/js/build/npm_scrivito",
     "scrivito-neoletter-form-widgets": "^0.0.52",
     "scrivito-pisasales-questionnaire-builder": "^1.1.6",
     "scroll-to-fragment": "^1.2.0"
@@ -62,6 +62,7 @@
     "jsontoxml": "^1.0.1",
     "knip": "^6.45.1",
     "local-web-server": "^5.4.2",
+    "nodemon": "^3.1.10",
     "postcss": "^8.5.33",
     "precompress": "^13.1.1",
     "prettier": "^3.10.1",
