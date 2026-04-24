@@ -4,6 +4,7 @@ import fs from 'fs'
 import { defineConfig, loadEnv } from 'vite'
 import type { Rollup } from 'vite'
 import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
 import honeybadgerRollupPlugin from '@honeybadger-io/rollup-plugin'
 import { resolve } from 'path'
 import {
@@ -106,7 +107,7 @@ export default defineConfig(({ mode }) => {
     optimizeDeps: {
       force: true,
     },
-    plugins: [react(), writeProductionHeadersFile(outDir)],
+    plugins: [tailwindcss(), react(), writeProductionHeadersFile(outDir)],
     preview: {
       port: 8080,
       strictPort: true,
