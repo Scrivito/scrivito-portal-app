@@ -3,6 +3,7 @@
   "ignore": ["src/honeybadgerStub.ts", "src/assets/stylesheets/vendor/**"],
   "ignoreDependencies": [
     "@cloudflare/workers-types", // used by functions/*
+    "tailwindcss" // used by @tailwindcss/vite
   ],
   "project": ["**/*.{js,ts,tsx,sass,scss}"],
 }
