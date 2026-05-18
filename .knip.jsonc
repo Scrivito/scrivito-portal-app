@@ -1,6 +1,10 @@
 {
   "entry": ["functions/auth/*.ts"],
-  "ignore": ["src/honeybadgerStub.ts", "src/assets/stylesheets/vendor/**"],
+  "ignore": [
+    "src/honeybadgerStub.ts",
+    "src/assets/stylesheets/vendor/**",
+    "vendor/**",
+  ],
   "ignoreDependencies": [
     "@cloudflare/workers-types", // used by functions/*
   ],
