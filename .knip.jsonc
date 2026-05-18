@@ -3,6 +3,8 @@
   "ignore": [
     "src/honeybadgerStub.ts",
     "src/assets/stylesheets/vendor/**",
+    "vendor/**",
+    "public/scrivito/**",
     // Not yet converted to Tailwind, kept for reference
     "src/assets/stylesheets/index-old.scss",
     "src/assets/stylesheets/theme/box-comment.scss",
