@@ -22,6 +22,7 @@
   },
   "dependencies": {
     "@honeybadger-io/js": "^6.17.2",
+    "@justrelate/chatbot": "file:vendor/justrelate-chatbot-0.0.7.tgz",
     "@justrelate/icon-picker": "^1.0.3",
     "@justrelate/slugify": "^1.0.1",
     "@radix-ui/react-slider": "^1.6.1",
