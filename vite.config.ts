@@ -242,8 +242,8 @@ function inlineEntryScript(fileName: string, integrity: string): string {
   })
 
   return (
-    `(()=>{const l=()=>document.head.append(Object.assign(document.createElement('script'),${props}));` +
-    `document.readyState==='loading'?document.addEventListener('DOMContentLoaded',l):l()})()`
+    `document.addEventListener('DOMContentLoaded',()=>` +
+    `document.head.append(Object.assign(document.createElement('script'),${props})))`
   )
 }
 
