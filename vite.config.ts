@@ -195,7 +195,7 @@ function writeProductionHeadersFile(outDir: string) {
           for (const html of htmlAssets) {
             html.source = html.source.replaceAll(
               entryTag,
-              `<link rel="modulepreload" crossorigin href="/${chunk.fileName}" integrity="${integrity}">` +
+              `<link rel="modulepreload" href="/${chunk.fileName}" integrity="${integrity}">` +
                 `<script>${inlineScript}</script>`,
             )
           }
@@ -237,7 +237,6 @@ function sha384(content: string): string {
 function inlineEntryScript(fileName: string, integrity: string): string {
   const props = JSON.stringify({
     type: 'module',
-    crossOrigin: '',
     integrity,
     src: `/${fileName}`,
   })
