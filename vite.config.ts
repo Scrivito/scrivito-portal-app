@@ -226,13 +226,9 @@ function sha384Integrity(content: string): string {
 /**
  * Returns an inline (CSP hash-allowed) script, which inserts the entry module
  * script once the document is parsed (like a deferred module script).
- *
- * A script inserted via `document.createElement` is "not parser-inserted".
- * Thanks to `'strict-dynamic'` it and its whole module graph are allowed
- * to load. A parser-inserted `<script type="module">` (as emitted by Vite)
- * only passes CSP itself via its integrity hash, but its imports do not.
- * Chrome < 158 let them through due to a CSP bypass via `modulepreload`,
- * see https://crbug.com/515948871.
+ * Unlike a parser-inserted script, a script inserted via
+ * `document.createElement` is trusted by `'strict-dynamic'` along with its
+ * whole module graph. See https://github.com/w3c/webappsec-csp/issues/823
  */
 function inlineEntryScript(fileName: string, integrity: string): string {
   const props = JSON.stringify({
