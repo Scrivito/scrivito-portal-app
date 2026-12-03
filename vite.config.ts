@@ -188,9 +188,9 @@ function writeProductionHeadersFile(outDir: string) {
           if (chunk.type !== 'chunk' || !chunk.isEntry) continue
 
           const entryTag = `<script type="module" crossorigin src="/${chunk.fileName}"></script>`
-          const integrity = sha384(chunk.code)
+          const integrity = sha384Integrity(chunk.code)
           const inlineScript = inlineEntryScript(chunk.fileName, integrity)
-          scriptHashes.push(`'${sha384(inlineScript)}'`)
+          scriptHashes.push(`'${sha384Integrity(inlineScript)}'`)
 
           for (const html of htmlAssets) {
             html.source = html.source.replaceAll(
@@ -219,7 +219,7 @@ function writeProductionHeadersFile(outDir: string) {
   }
 }
 
-function sha384(content: string): string {
+function sha384Integrity(content: string): string {
   return `sha384-${createHash('sha384').update(content).digest('base64')}`
 }
 
