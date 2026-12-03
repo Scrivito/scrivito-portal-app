@@ -179,7 +179,9 @@ function writeProductionHeadersFile(outDir: string) {
       async handler(_options: unknown, bundle: Rollup.OutputBundle) {
         const htmlAssets = Object.values(bundle).filter(
           (item): item is Rollup.OutputAsset & { source: string } =>
-            item.type === 'asset' && typeof item.source === 'string',
+            item.type === 'asset' &&
+            item.fileName.endsWith('.html') &&
+            typeof item.source === 'string',
         )
 
         const scriptHashes: string[] = []
