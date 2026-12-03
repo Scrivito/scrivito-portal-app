@@ -182,7 +182,7 @@ function writeProductionHeadersFile(outDir: string) {
             item.type === 'asset' && typeof item.source === 'string',
         )
 
-        const scriptHashes = new Set<string>()
+        const scriptHashes: string[] = []
 
         for (const chunk of Object.values(bundle)) {
           if (chunk.type !== 'chunk' || !chunk.isEntry) continue
@@ -190,7 +190,7 @@ function writeProductionHeadersFile(outDir: string) {
           const entryTag = `<script type="module" crossorigin src="/${chunk.fileName}"></script>`
           const integrity = sha384(chunk.code)
           const bootstrap = entryBootstrapScript(chunk.fileName, integrity)
-          scriptHashes.add(`'${sha384(bootstrap)}'`)
+          scriptHashes.push(`'${sha384(bootstrap)}'`)
 
           for (const html of htmlAssets) {
             html.source = html.source.replaceAll(
@@ -212,7 +212,7 @@ function writeProductionHeadersFile(outDir: string) {
 
         await fs.promises.writeFile(
           resolve(import.meta.dirname, outDir, '_headers'),
-          productionHeadersFile([...scriptHashes]),
+          productionHeadersFile(scriptHashes),
         )
       },
     },
