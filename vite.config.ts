@@ -204,9 +204,9 @@ function writeProductionHeadersFile(outDir: string) {
         }
 
         for (const html of htmlAssets) {
-          if (/<script[^>]+type="module"[^>]+src=/.test(html.source)) {
+          if (/<script\b[^>]*\bsrc=/i.test(html.source)) {
             throw new Error(
-              `${html.fileName}: Found an unhandled parser-inserted module script.` +
+              `${html.fileName}: Found an unhandled parser-inserted script.` +
                 " It would be blocked by the CSP's 'strict-dynamic'.",
             )
           }
