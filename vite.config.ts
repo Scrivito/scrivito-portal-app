@@ -189,14 +189,14 @@ function writeProductionHeadersFile(outDir: string) {
 
           const entryTag = `<script type="module" crossorigin src="/${chunk.fileName}"></script>`
           const integrity = sha384(chunk.code)
-          const bootstrap = entryBootstrapScript(chunk.fileName, integrity)
-          scriptHashes.push(`'${sha384(bootstrap)}'`)
+          const inlineScript = inlineEntryScript(chunk.fileName, integrity)
+          scriptHashes.push(`'${sha384(inlineScript)}'`)
 
           for (const html of htmlAssets) {
             html.source = html.source.replaceAll(
               entryTag,
               `<link rel="modulepreload" crossorigin href="/${chunk.fileName}" integrity="${integrity}">` +
-                `<script>${bootstrap}</script>`,
+                `<script>${inlineScript}</script>`,
             )
           }
         }
@@ -234,7 +234,7 @@ function sha384(content: string): string {
  * Chrome < 158 let them through due to a CSP bypass via `modulepreload`,
  * see https://crbug.com/515948871.
  */
-function entryBootstrapScript(fileName: string, integrity: string): string {
+function inlineEntryScript(fileName: string, integrity: string): string {
   const props = JSON.stringify({
     type: 'module',
     crossOrigin: '',
