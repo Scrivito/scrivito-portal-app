@@ -34,6 +34,8 @@ export const defaultPageAttributes = {
   // Meta tags
   description: 'string',
   robotsIndex: 'boolean',
+  structuredData: 'string',
+  structuredDataImages: ['referencelist', { only: ['Image'] }],
   // Twitter attributes
   tcCreator: 'string',
   tcDescription: 'string',
