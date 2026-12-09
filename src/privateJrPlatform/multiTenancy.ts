@@ -9,7 +9,7 @@ const INSTANCE_ALIAS: Partial<Record<string, string>> = {
   'datenverarbeitung.keller-lufttechnik.de': 'd0729905a82344378749eb68b834e83c',
   'ferber-gdpr.justrelate.de': '7a1755b4e2b04aabf8322ed203296b8e',
   'mhc-portal-staging.justrelate.io': 'c560da2d3a394e69b9e688a2aba514e1',
-  'mhc-portal.justrelate.io': 'c560da2d3a394e69b9e688a2aba514e1',
+  'umfrage.mhcmobility.de': 'c560da2d3a394e69b9e688a2aba514e1',
 }
 
 export function getJrPlatformInstanceId(): string | null {
