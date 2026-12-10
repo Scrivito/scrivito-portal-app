@@ -1,0 +1,216 @@
+[data-scrivito-style~='opacity@m'][data-scrivito-style~='opacity@m'] {
+  opacity: var(--scrivito-style-opacity-m, var(--scrivito-style-opacity));
+}
+[data-scrivito-style~='text-align@m'][data-scrivito-style~='text-align@m'] {
+  text-align: var(
+    --scrivito-style-text-align-m,
+    var(--scrivito-style-text-align)
+  );
+}
+[data-scrivito-style~='hidden@m'][data-scrivito-style~='hidden@m'] {
+  display: none;
+}
+[data-scrivito-style~='dimmed@m'][data-scrivito-style~='dimmed@m'] {
+  opacity: 0.3;
+}
+[data-scrivito-style~='width@m'][data-scrivito-style~='width@m'] {
+  width: var(--scrivito-style-width-m, var(--scrivito-style-width));
+}
+[data-scrivito-style~='height@m'][data-scrivito-style~='height@m'] {
+  height: var(--scrivito-style-height-m, var(--scrivito-style-height));
+}
+[data-scrivito-style~='max-width@m'][data-scrivito-style~='max-width@m'] {
+  max-width: var(--scrivito-style-max-width-m, var(--scrivito-style-max-width));
+}
+[data-scrivito-style~='min-height@m'][data-scrivito-style~='min-height@m'] {
+  min-height: var(
+    --scrivito-style-min-height-m,
+    var(--scrivito-style-min-height)
+  );
+}
+[data-scrivito-style~='margin-top@m'][data-scrivito-style~='margin-top@m'] {
+  margin-top: var(
+    --scrivito-style-margin-top-m,
+    var(--scrivito-style-margin-top)
+  );
+}
+[data-scrivito-style~='margin-right@m'][data-scrivito-style~='margin-right@m'] {
+  margin-right: var(
+    --scrivito-style-margin-right-m,
+    var(--scrivito-style-margin-right)
+  );
+}
+[data-scrivito-style~='margin-bottom@m'][data-scrivito-style~='margin-bottom@m'] {
+  margin-bottom: var(
+    --scrivito-style-margin-bottom-m,
+    var(--scrivito-style-margin-bottom)
+  );
+}
+[data-scrivito-style~='margin-left@m'][data-scrivito-style~='margin-left@m'] {
+  margin-left: var(
+    --scrivito-style-margin-left-m,
+    var(--scrivito-style-margin-left)
+  );
+}
+[data-scrivito-style~='padding-top@m'][data-scrivito-style~='padding-top@m'] {
+  padding-top: var(
+    --scrivito-style-padding-top-m,
+    var(--scrivito-style-padding-top)
+  );
+}
+[data-scrivito-style~='padding-right@m'][data-scrivito-style~='padding-right@m'] {
+  padding-right: var(
+    --scrivito-style-padding-right-m,
+    var(--scrivito-style-padding-right)
+  );
+}
+[data-scrivito-style~='padding-bottom@m'][data-scrivito-style~='padding-bottom@m'] {
+  padding-bottom: var(
+    --scrivito-style-padding-bottom-m,
+    var(--scrivito-style-padding-bottom)
+  );
+}
+[data-scrivito-style~='padding-left@m'][data-scrivito-style~='padding-left@m'] {
+  padding-left: var(
+    --scrivito-style-padding-left-m,
+    var(--scrivito-style-padding-left)
+  );
+}
+[data-scrivito-style~='font-size@m'][data-scrivito-style~='font-size@m'] {
+  font-size: var(--scrivito-style-font-size-m, var(--scrivito-style-font-size));
+}
+[data-scrivito-style~='font-weight@m'][data-scrivito-style~='font-weight@m'] {
+  font-weight: var(
+    --scrivito-style-font-weight-m,
+    var(--scrivito-style-font-weight)
+  );
+}
+[data-scrivito-style~='color@m'][data-scrivito-style~='color@m'] {
+  color: var(--scrivito-style-color-m, var(--scrivito-style-color));
+}
+[data-scrivito-style~='line-height@m'][data-scrivito-style~='line-height@m'] {
+  line-height: var(
+    --scrivito-style-line-height-m,
+    var(--scrivito-style-line-height)
+  );
+}
+[data-scrivito-style~='letter-spacing@m'][data-scrivito-style~='letter-spacing@m'] {
+  letter-spacing: var(
+    --scrivito-style-letter-spacing-m,
+    var(--scrivito-style-letter-spacing)
+  );
+}
+[data-scrivito-style~='text-transform@m'][data-scrivito-style~='text-transform@m'] {
+  text-transform: var(
+    --scrivito-style-text-transform-m,
+    var(--scrivito-style-text-transform)
+  );
+}
+[data-scrivito-style~='background-color@m'][data-scrivito-style~='background-color@m'] {
+  background-color: var(
+    --scrivito-style-background-color-m,
+    var(--scrivito-style-background-color)
+  );
+}
+[data-scrivito-style~='border-top-width@m'][data-scrivito-style~='border-top-width@m'] {
+  border-top-width: var(
+    --scrivito-style-border-top-width-m,
+    var(--scrivito-style-border-top-width)
+  );
+}
+[data-scrivito-style~='border-right-width@m'][data-scrivito-style~='border-right-width@m'] {
+  border-right-width: var(
+    --scrivito-style-border-right-width-m,
+    var(--scrivito-style-border-right-width)
+  );
+}
+[data-scrivito-style~='border-bottom-width@m'][data-scrivito-style~='border-bottom-width@m'] {
+  border-bottom-width: var(
+    --scrivito-style-border-bottom-width-m,
+    var(--scrivito-style-border-bottom-width)
+  );
+}
+[data-scrivito-style~='border-left-width@m'][data-scrivito-style~='border-left-width@m'] {
+  border-left-width: var(
+    --scrivito-style-border-left-width-m,
+    var(--scrivito-style-border-left-width)
+  );
+}
+[data-scrivito-style~='border-top-style@m'][data-scrivito-style~='border-top-style@m'] {
+  border-top-style: var(
+    --scrivito-style-border-top-style-m,
+    var(--scrivito-style-border-top-style)
+  );
+}
+[data-scrivito-style~='border-right-style@m'][data-scrivito-style~='border-right-style@m'] {
+  border-right-style: var(
+    --scrivito-style-border-right-style-m,
+    var(--scrivito-style-border-right-style)
+  );
+}
+[data-scrivito-style~='border-bottom-style@m'][data-scrivito-style~='border-bottom-style@m'] {
+  border-bottom-style: var(
+    --scrivito-style-border-bottom-style-m,
+    var(--scrivito-style-border-bottom-style)
+  );
+}
+[data-scrivito-style~='border-left-style@m'][data-scrivito-style~='border-left-style@m'] {
+  border-left-style: var(
+    --scrivito-style-border-left-style-m,
+    var(--scrivito-style-border-left-style)
+  );
+}
+[data-scrivito-style~='border-top-color@m'][data-scrivito-style~='border-top-color@m'] {
+  border-top-color: var(
+    --scrivito-style-border-top-color-m,
+    var(--scrivito-style-border-top-color)
+  );
+}
+[data-scrivito-style~='border-right-color@m'][data-scrivito-style~='border-right-color@m'] {
+  border-right-color: var(
+    --scrivito-style-border-right-color-m,
+    var(--scrivito-style-border-right-color)
+  );
+}
+[data-scrivito-style~='border-bottom-color@m'][data-scrivito-style~='border-bottom-color@m'] {
+  border-bottom-color: var(
+    --scrivito-style-border-bottom-color-m,
+    var(--scrivito-style-border-bottom-color)
+  );
+}
+[data-scrivito-style~='border-left-color@m'][data-scrivito-style~='border-left-color@m'] {
+  border-left-color: var(
+    --scrivito-style-border-left-color-m,
+    var(--scrivito-style-border-left-color)
+  );
+}
+[data-scrivito-style~='border-top-left-radius@m'][data-scrivito-style~='border-top-left-radius@m'] {
+  border-top-left-radius: var(
+    --scrivito-style-border-top-left-radius-m,
+    var(--scrivito-style-border-top-left-radius)
+  );
+}
+[data-scrivito-style~='border-top-right-radius@m'][data-scrivito-style~='border-top-right-radius@m'] {
+  border-top-right-radius: var(
+    --scrivito-style-border-top-right-radius-m,
+    var(--scrivito-style-border-top-right-radius)
+  );
+}
+[data-scrivito-style~='border-bottom-right-radius@m'][data-scrivito-style~='border-bottom-right-radius@m'] {
+  border-bottom-right-radius: var(
+    --scrivito-style-border-bottom-right-radius-m,
+    var(--scrivito-style-border-bottom-right-radius)
+  );
+}
+[data-scrivito-style~='border-bottom-left-radius@m'][data-scrivito-style~='border-bottom-left-radius@m'] {
+  border-bottom-left-radius: var(
+    --scrivito-style-border-bottom-left-radius-m,
+    var(--scrivito-style-border-bottom-left-radius)
+  );
+}
+[data-scrivito-style~='object-fit@m'][data-scrivito-style~='object-fit@m'] {
+  object-fit: var(
+    --scrivito-style-object-fit-m,
+    var(--scrivito-style-object-fit)
+  );
+}

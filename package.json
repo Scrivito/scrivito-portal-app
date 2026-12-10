@@ -33,7 +33,7 @@
     "react-dom": "^19.3.1",
     "react-dropzone": "^20.2.0",
     "react-toastify": "^11.2.0",
-    "scrivito": "^1.65.0",
+    "scrivito": "file:vendor/scrivito",
     "scrivito-neoletter-form-widgets": "^0.0.52",
     "scrivito-pisasales-questionnaire-builder": "^1.1.6",
     "scroll-to-fragment": "^1.2.0"
@@ -85,6 +85,7 @@
       "tmp": "^0.2.4",
       "uuid": "^14.0.0",
       "zod": "^4.6.6"
-    }
+    },
+    "scrivito": "$scrivito"
   }
 }
