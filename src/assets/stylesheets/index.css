@@ -1,4 +1,8 @@
 @import 'tailwindcss';
+/* Keep in sync with --breakpoint-md and --breakpoint-lg below */
+@import 'scrivito/style-desktop.css' (width >= 992px);
+@import 'scrivito/style-tablet.css' (768px <= width < 992px);
+@import 'scrivito/style-mobile.css' (width < 768px);
 @import 'bootstrap-icons/font/bootstrap-icons.css';
 @import './theme/fonts.css';
 @import './theme/loader.css';
