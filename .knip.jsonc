@@ -1,5 +1,5 @@
 {
-  "entry": ["functions/auth/*.ts"],
+  "entry": ["functions/auth/*.ts", "latestScrivitoMaster.js"],
   "ignore": [
     "src/honeybadgerStub.ts",
     "src/assets/stylesheets/vendor/**",
