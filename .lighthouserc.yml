@@ -8,8 +8,8 @@ ci:
     includePassedAssertions: true
   collect:
     numberOfRuns: 1
-    startServerCommand: ws
-    startServerReadyPattern: Listening on
+    startServerCommand: npm run prerender-preview
+    startServerReadyPattern: Ready on
     url:
       - http://localhost:8080/en
   upload:

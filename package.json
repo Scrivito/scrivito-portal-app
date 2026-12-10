@@ -14,10 +14,9 @@
     "types": "tsc --noEmit && tsc --noEmit --project tsconfig.node.json",
     "preview": "vite preview",
     "lint": "eslint --max-warnings 0 'src/**/*.ts' 'src/**/*.tsx' && knip",
-    "lighthouse": "SCRIVITO_ORIGIN=http://localhost:8080 PRERENDER_OBJ_ID=c2a0aab78be05a4e npm run prerender && npm run prerender-precompress && for run in $(seq 6); do lhci autorun && break; done",
+    "lighthouse": "SCRIVITO_ORIGIN=http://localhost:8080 PRERENDER_OBJ_ID=c2a0aab78be05a4e npm run prerender && for run in $(seq 6); do lhci autorun && break; done",
     "prerender": "npm run build && vite-node --options.deps.external='/scrivito/' src/prerenderContent.ts",
-    "prerender-precompress": "precompress --include '**/*.css,**/*.html,**/*.js' --types br dist-ssr",
-    "prerender-preview": "ws",
+    "prerender-preview": "WRANGLER_SEND_METRICS=false CLOUDFLARE_CF_FETCH_ENABLED=false wrangler pages dev dist-ssr --port 8080 --compatibility-date 2026-11-23",
     "prettier": "prettier --check .",
     "start": "vite"
   },
@@ -61,15 +60,14 @@
     "eslint-plugin-jsx-a11y-x": "^0.2.0",
     "jsontoxml": "^1.0.1",
     "knip": "^6.45.1",
-    "local-web-server": "^5.4.2",
     "postcss": "^8.5.33",
-    "precompress": "^13.1.1",
     "prettier": "^3.10.1",
     "sass": "^1.108.2",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.71.2",
     "vite": "^8.3.8",
-    "vite-node": "^6.0.0"
+    "vite-node": "^6.0.0",
+    "wrangler": "^4.172.1"
   },
   "overrides": {
     "@lhci/cli": {
