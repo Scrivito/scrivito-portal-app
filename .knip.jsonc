@@ -1,6 +1,15 @@
 {
   "entry": ["functions/auth/*.ts"],
-  "ignore": ["src/honeybadgerStub.ts", "src/assets/stylesheets/vendor/**"],
+  "ignore": [
+    "src/honeybadgerStub.ts",
+    "src/assets/stylesheets/vendor/**",
+    // Not yet converted to Tailwind, kept for reference
+    "src/assets/stylesheets/index-old.scss",
+    "src/assets/stylesheets/theme/box-comment.scss",
+    "src/assets/stylesheets/theme/print.scss",
+    "src/assets/stylesheets/theme/steps.scss",
+    "src/assets/stylesheets/theme/table.scss",
+  ],
   "ignoreDependencies": [
     "@cloudflare/workers-types", // used by functions/*
     "tailwindcss", // used by @tailwindcss/vite
