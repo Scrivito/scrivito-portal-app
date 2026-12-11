@@ -1,9 +1,10 @@
 import { load, Obj, type Style, type Widget } from 'scrivito'
+import { HeadlineWidget } from '../Widgets/HeadlineWidget/HeadlineWidgetClass'
 import { TextWidget } from '../Widgets/TextWidget/TextWidgetClass'
 
 /** The SDK's Style class exposes this method only internally. */
-interface StyleInternals {
-  set(name: 'textAlign', value: string): Style
+type MigrationStyle = Style & {
+  set(name: string, value: string): MigrationStyle
 }
 
 // TODO: Remove after v7 migration
@@ -23,7 +24,47 @@ async function migrateV6toV7() {
 }
 
 function migrateWidget(widget: Widget) {
+  migrateHeadlineWidget(widget)
   migrateTextWidget(widget)
+}
+
+/** Bootstrap margin-bottom classes, as used by former margin attributes */
+const MARGIN_BOTTOM = {
+  'mb-0': '0rem',
+  'mb-1': '0.25rem',
+  'mb-2': '0.5rem',
+  'mb-3': '1rem',
+  'mb-4': '1.5rem',
+  'mb-5': '3rem',
+} as const
+
+function migrateHeadlineWidget(widget: Widget) {
+  if (!(widget instanceof HeadlineWidget)) return
+
+  const alignment = widget.get('alignment') as string | null
+  const margin = widget.get('margin') as keyof typeof MARGIN_BOTTOM | null
+  const uppercase = widget.get('uppercase') as boolean
+  if (!alignment && !margin && !uppercase) return
+
+  let style = widget.get('headlineStyle') as MigrationStyle
+
+  if (alignment === 'center' || alignment === 'right') {
+    style = style.set('textAlign', alignment)
+  }
+
+  // mb-2 is the headline's default, which needs no explicit style.
+  if (margin && margin !== 'mb-2') {
+    style = style.set('marginBottom', MARGIN_BOTTOM[margin])
+  }
+
+  if (uppercase) style = style.set('textTransform', 'uppercase')
+
+  widget.update({
+    alignment: null,
+    headlineStyle: style,
+    margin: null,
+    uppercase: false,
+  })
 }
 
 function migrateTextWidget(widget: Widget) {
@@ -32,7 +73,7 @@ function migrateTextWidget(widget: Widget) {
   const alignment = widget.get('alignment') as string | null
   if (!alignment) return
 
-  const style = widget.get('style') as Style & StyleInternals
+  const style = widget.get('style') as MigrationStyle
   widget.update({
     alignment: null,
     style: alignment === 'left' ? style : style.set('textAlign', alignment),

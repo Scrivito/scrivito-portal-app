@@ -6,13 +6,14 @@ provideComponent(PageTitleWidget, ({ widget }) => {
   const backgroundColor = widget.get('backgroundColor') || 'primary'
 
   return (
-    <div className="header-caption">
-      <h1 className="h3">
+    <div className="text-left">
+      <h1 className="h3 m-0 flex flex-col items-start">
         <ContentTag
           content={currentPage()}
           attribute="title"
           tag="span"
-          className={backgroundClassName(backgroundColor)}
+          className={`my-[3px] px-[15px] py-[10px] ${backgroundClassName(backgroundColor)}`}
+          withStyle={widget.get('style')}
         />
       </h1>
     </div>

@@ -20,5 +20,6 @@ export const PageTitleWidget = provideWidgetClass('PageTitleWidget', {
         ],
       },
     ],
+    style: 'style',
   },
 })

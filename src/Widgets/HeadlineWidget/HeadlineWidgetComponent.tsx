@@ -1,10 +1,9 @@
 import { provideComponent, ContentTag } from 'scrivito'
 import { HeadlineWidget } from './HeadlineWidgetClass'
-import { alignmentClassName } from '../../utils/alignmentClassName'
 import { slugify } from '@justrelate/slugify'
 
 provideComponent(HeadlineWidget, ({ widget }) => {
-  const classNames: string[] = []
+  const classNames: string[] = ['mb-2']
 
   const style = widget.get('style') || 'h2'
   if (style === 'label-headline') {
@@ -15,14 +14,6 @@ provideComponent(HeadlineWidget, ({ widget }) => {
     classNames.push(style)
   }
 
-  const alignment = alignmentClassName(widget.get('alignment'))
-  if (alignment) classNames.push(alignment)
-
-  if (widget.get('uppercase')) classNames.push('uppercase')
-
-  const marginBottom = widget.get('margin') ?? 'mb-2'
-  classNames.push(tailwindMarginBottomFor(marginBottom))
-
   return (
     <ContentTag
       content={widget}
@@ -30,26 +21,10 @@ provideComponent(HeadlineWidget, ({ widget }) => {
       className={classNames.join(' ')}
       tag={tag(widget.get('level'), style)}
       id={slugify(widget.get('headline'))}
+      withStyle={widget.get('headlineStyle')}
     />
   )
 })
-
-const tailwindMarginBottomClassNames: Record<string, string> = {
-  'mb-0': 'mb-0',
-  'mb-1': 'mb-1',
-  'mb-2': 'mb-2',
-  'mb-3': 'mb-4',
-  'mb-4': 'mb-6',
-  'mb-5': 'mb-12',
-}
-
-function tailwindMarginBottomFor(marginBottom: string): string {
-  const className = tailwindMarginBottomClassNames[marginBottom]
-  if (className === undefined) {
-    throw new Error(`Unknown margin: ${marginBottom}`)
-  }
-  return className
-}
 
 function tag(level: string | null, style: string): string {
   if (level) return level
