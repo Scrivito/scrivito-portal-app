@@ -2,13 +2,14 @@ import { provideWidgetClass } from 'scrivito'
 
 export const HeadlineWidget = provideWidgetClass('HeadlineWidget', {
   attributes: {
-    alignment: ['enum', { values: ['left', 'center', 'right'] }],
+    alignment: ['enum', { values: ['left', 'center', 'right'] }], // TODO: Remove after v7 migration
     headline: 'string',
+    headlineStyle: 'style',
     level: ['enum', { values: ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'div'] }],
     margin: [
       'enum',
       { values: ['mb-0', 'mb-1', 'mb-2', 'mb-3', 'mb-4', 'mb-5'] },
-    ],
+    ], // TODO: Remove after v7 migration
     style: [
       'enum',
       {
@@ -30,7 +31,7 @@ export const HeadlineWidget = provideWidgetClass('HeadlineWidget', {
         ],
       },
     ],
-    uppercase: 'boolean',
+    uppercase: 'boolean', // TODO: Remove after v7 migration
   },
   extractTextAttributes: ['headline'],
 })

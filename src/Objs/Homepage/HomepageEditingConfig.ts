@@ -207,7 +207,6 @@ provideEditingConfig(Homepage, {
           new HeadlineWidget({
             headline: 'Page not found',
             level: 'h1',
-            margin: 'mb-2',
             style: 'h1',
           }),
           new TextWidget({
