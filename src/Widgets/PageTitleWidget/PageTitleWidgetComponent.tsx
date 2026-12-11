@@ -13,6 +13,7 @@ provideComponent(PageTitleWidget, ({ widget }) => {
           attribute="title"
           tag="span"
           className={`my-[3px] px-[15px] py-[10px] ${backgroundClassName(backgroundColor)}`}
+          withStyle={widget.get('style')}
         />
       </h1>
     </div>
