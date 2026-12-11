@@ -8,12 +8,15 @@ provideComponent(BannerHeadlineWidget, ({ widget }) => {
   const backgroundColor = widget.get('backgroundColor') || 'white'
 
   return (
-    <WidgetTag tag={tag(widget.get('level'), style)} className={style}>
+    <WidgetTag
+      tag={tag(widget.get('level'), style)}
+      className={`${style} m-0 flex flex-col items-start`}
+    >
       <ContentTag
         content={widget}
         attribute="headline"
         tag="span"
-        className={backgroundClassName(backgroundColor)}
+        className={`my-[3px] px-[15px] py-[10px] ${backgroundClassName(backgroundColor)}`}
       />
     </WidgetTag>
   )
