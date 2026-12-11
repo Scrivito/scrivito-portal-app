@@ -6141,7 +6141,7 @@ function removeNullValues(headers = {}) {
 
 
 function getClientVersion() {
-  const clientVersion = "jssdk/1.29.0-dev-1-gc7dde645f62c";
+  const clientVersion = "jssdk/1.63.0-dev-1-g6d3c6ac41648";
   if (!clientVersion) throw new common/* InternalError */.Gd();
   return clientVersion;
 }
@@ -7857,7 +7857,7 @@ function runAndCatchException(fn) {
 
 
 function getScrivitoVersion() {
-  const version = "1.29.0-dev-1-gc7dde645f62c";
+  const version = "1.63.0-dev-1-g6d3c6ac41648";
   if (!version) {
     throw new InternalError();
   }
