@@ -17,11 +17,20 @@ export function configureWindowMigrateV6toV7() {
 }
 
 async function migrateV6toV7() {
-  const objs = await load(() =>
-    Obj.onAllSites().all().andNot('_siteId', 'equals', 'mailing-app').take(),
+  const roots = await load(() =>
+    Obj.onAllSites()
+      .where('_path', 'equals', '/')
+      .andNot('_siteId', 'equals', 'mailing-app')
+      .take(),
   )
 
-  objs.forEach((obj) => obj.widgets().forEach(migrateWidget))
+  for (const root of roots) {
+    const siteId = root.siteId()
+    if (!siteId) continue
+
+    const objs = await load(() => Obj.onSite(siteId).all().take())
+    objs.forEach((obj) => obj.widgets().forEach(migrateWidget))
+  }
 }
 
 function migrateWidget(widget: Widget) {
