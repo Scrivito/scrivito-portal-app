@@ -22,6 +22,7 @@ export const BannerHeadlineWidget = provideWidgetClass('BannerHeadlineWidget', {
       },
     ],
     headline: 'string',
+    headlineStyle: 'style',
     level: ['enum', { values: ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] }],
     style: [
       'enum',
