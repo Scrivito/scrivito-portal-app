@@ -1,5 +1,7 @@
 import { load, Obj, type Style, type Widget } from 'scrivito'
+import { isHomepage } from '../Objs/Homepage/HomepageObjClass'
 import { HeadlineWidget } from '../Widgets/HeadlineWidget/HeadlineWidgetClass'
+import { ImageWidget } from '../Widgets/ImageWidget/ImageWidgetClass'
 import { TextWidget } from '../Widgets/TextWidget/TextWidgetClass'
 
 /** The SDK's Style class exposes this method only internally. */
@@ -16,16 +18,43 @@ export function configureWindowMigrateV6toV7() {
 }
 
 async function migrateV6toV7() {
-  const objs = await load(() =>
-    Obj.onAllSites().all().andNot('_siteId', 'equals', 'mailing-app').take(),
+  const roots = await load(() =>
+    Obj.onAllSites()
+      .where('_path', 'equals', '/')
+      .andNot('_siteId', 'equals', 'mailing-app')
+      .take(),
   )
 
-  objs.forEach((obj) => obj.widgets().forEach(migrateWidget))
+  for (const root of roots) {
+    const siteId = root.siteId()
+    if (!siteId) continue
+
+    const radius = portalRadius(root)
+    const objs = await load(() => Obj.onSite(siteId).all().take())
+
+    objs.forEach((obj) =>
+      obj.widgets().forEach((widget) => migrateWidget(widget, radius)),
+    )
+  }
 }
 
-function migrateWidget(widget: Widget) {
+function migrateWidget(widget: Widget, portalRadius: string) {
   migrateHeadlineWidget(widget)
+  migrateImageWidget(widget, portalRadius)
   migrateTextWidget(widget)
+}
+
+/** --radius-portal of a site, as computed by DesignAdjustments */
+function portalRadius(root: Obj): string {
+  /** Site default for rounded corners (--radius-portal in index.css) */
+  const DEFAULT_PORTAL_RADIUS = '8.5px'
+
+  if (!isHomepage(root)) return DEFAULT_PORTAL_RADIUS
+
+  const siteBorderRadius = root.get('siteBorderRadius')
+  if (siteBorderRadius) return siteBorderRadius
+
+  return root.get('siteRoundedCorners') ? DEFAULT_PORTAL_RADIUS : '0px'
 }
 
 /** Bootstrap margin-bottom classes, as used by former margin attributes */
@@ -64,6 +93,53 @@ function migrateHeadlineWidget(widget: Widget) {
     headlineStyle: style,
     margin: null,
     uppercase: false,
+  })
+}
+
+function migrateImageWidget(widget: Widget, portalRadius: string) {
+  if (!(widget instanceof ImageWidget)) return
+
+  const alignment = widget.get('alignment') as string | null
+  const height = widget.get('height') as string
+  const objectFit = widget.get('objectFit') as string | null
+  const roundCorners = widget.get('roundCorners') as boolean
+  const width = widget.get('width') as string
+  if (!alignment && !height && !objectFit && !roundCorners && !width) return
+
+  let style = widget.get('style') as MigrationStyle
+  if (alignment === 'center' || alignment === 'right') {
+    style = style.set('textAlign', alignment)
+  }
+
+  let imageStyle = widget.get('imageStyle') as MigrationStyle
+  if (width) imageStyle = imageStyle.set('width', width)
+  if (height) {
+    imageStyle = imageStyle.set('height', height)
+
+    // objectFit only had an effect with a height, defaulting to contain.
+    imageStyle = imageStyle.set(
+      'objectFit',
+      objectFit === 'cover' ? 'cover' : 'contain',
+    )
+  }
+
+  // A radius of 0px is the image's default, which needs no explicit style.
+  if (roundCorners && portalRadius !== '0px') {
+    imageStyle = imageStyle
+      .set('borderTopLeftRadius', portalRadius)
+      .set('borderTopRightRadius', portalRadius)
+      .set('borderBottomRightRadius', portalRadius)
+      .set('borderBottomLeftRadius', portalRadius)
+  }
+
+  widget.update({
+    alignment: null,
+    height: '',
+    imageStyle,
+    objectFit: null,
+    roundCorners: false,
+    style,
+    width: '',
   })
 }
 
