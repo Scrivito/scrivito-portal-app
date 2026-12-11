@@ -1,4 +1,5 @@
 import { load, Obj, type Style, type Widget } from 'scrivito'
+import { isHomepage } from '../Objs/Homepage/HomepageObjClass'
 import { HeadlineWidget } from '../Widgets/HeadlineWidget/HeadlineWidgetClass'
 import { ImageWidget } from '../Widgets/ImageWidget/ImageWidgetClass'
 import { TextWidget } from '../Widgets/TextWidget/TextWidgetClass'
@@ -28,15 +29,32 @@ async function migrateV6toV7() {
     const siteId = root.siteId()
     if (!siteId) continue
 
+    const radius = portalRadius(root)
     const objs = await load(() => Obj.onSite(siteId).all().take())
-    objs.forEach((obj) => obj.widgets().forEach(migrateWidget))
+
+    objs.forEach((obj) =>
+      obj.widgets().forEach((widget) => migrateWidget(widget, radius)),
+    )
   }
 }
 
-function migrateWidget(widget: Widget) {
+function migrateWidget(widget: Widget, portalRadius: string) {
   migrateHeadlineWidget(widget)
-  migrateImageWidget(widget)
+  migrateImageWidget(widget, portalRadius)
   migrateTextWidget(widget)
+}
+
+/** --radius-portal of a site, as computed by DesignAdjustments */
+function portalRadius(root: Obj): string {
+  /** Site default for rounded corners (--radius-portal in index.css) */
+  const DEFAULT_PORTAL_RADIUS = '8.5px'
+
+  if (!isHomepage(root)) return DEFAULT_PORTAL_RADIUS
+
+  const siteBorderRadius = root.get('siteBorderRadius')
+  if (siteBorderRadius) return siteBorderRadius
+
+  return root.get('siteRoundedCorners') ? DEFAULT_PORTAL_RADIUS : '0px'
 }
 
 /** Bootstrap margin-bottom classes, as used by former margin attributes */
@@ -78,14 +96,15 @@ function migrateHeadlineWidget(widget: Widget) {
   })
 }
 
-function migrateImageWidget(widget: Widget) {
+function migrateImageWidget(widget: Widget, portalRadius: string) {
   if (!(widget instanceof ImageWidget)) return
 
   const alignment = widget.get('alignment') as string | null
   const height = widget.get('height') as string
   const objectFit = widget.get('objectFit') as string | null
+  const roundCorners = widget.get('roundCorners') as boolean
   const width = widget.get('width') as string
-  if (!alignment && !height && !objectFit && !width) return
+  if (!alignment && !height && !objectFit && !roundCorners && !width) return
 
   let style = widget.get('style') as MigrationStyle
   if (alignment === 'center' || alignment === 'right') {
@@ -104,11 +123,21 @@ function migrateImageWidget(widget: Widget) {
     )
   }
 
+  // A radius of 0px is the image's default, which needs no explicit style.
+  if (roundCorners && portalRadius !== '0px') {
+    imageStyle = imageStyle
+      .set('borderTopLeftRadius', portalRadius)
+      .set('borderTopRightRadius', portalRadius)
+      .set('borderBottomRightRadius', portalRadius)
+      .set('borderBottomLeftRadius', portalRadius)
+  }
+
   widget.update({
     alignment: null,
     height: '',
     imageStyle,
     objectFit: null,
+    roundCorners: false,
     style,
     width: '',
   })

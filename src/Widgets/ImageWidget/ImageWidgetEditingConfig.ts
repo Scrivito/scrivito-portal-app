@@ -1,4 +1,4 @@
-import { Obj, provideEditingConfig } from 'scrivito'
+import { provideEditingConfig } from 'scrivito'
 import { ImageWidget } from './ImageWidgetClass'
 import Thumbnail from './thumbnail.svg'
 
@@ -23,22 +23,6 @@ provideEditingConfig(ImageWidget, {
       title: 'Link (optional)',
       description: 'The page to open after clicking the image.',
     },
-    roundCorners: {
-      title: 'Round corners?',
-    },
   },
-  properties: (widget) => [
-    'alternativeText',
-    'link',
-    [
-      'roundCorners',
-      {
-        enabled: siteHasBorderRadius(widget.obj()),
-      },
-    ],
-  ],
+  properties: ['alternativeText', 'link'],
 })
-
-function siteHasBorderRadius(obj: Obj): boolean {
-  return (obj.ancestors()[0] || obj).get('siteBorderRadius') !== '0px'
-}

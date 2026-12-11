@@ -9,7 +9,7 @@ export const ImageWidget = provideWidgetClass('ImageWidget', {
     imageStyle: 'style',
     link: 'link',
     objectFit: ['enum', { values: ['cover', 'contain'] }], // TODO: Remove after v7 migration
-    roundCorners: 'boolean',
+    roundCorners: 'boolean', // TODO: Remove after v7 migration
     style: 'style',
     width: 'string', // TODO: Remove after v7 migration
   },
