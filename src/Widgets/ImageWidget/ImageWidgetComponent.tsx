@@ -7,29 +7,17 @@ import {
   Link,
   WidgetTag,
 } from 'scrivito'
-import { alignmentClassName } from '../../utils/alignmentClassName'
 import { ImageWidget } from './ImageWidgetClass'
 import { alternativeTextForObj } from '../../utils/alternativeTextForObj'
-import { CSSProperties } from 'react'
 
 provideComponent(ImageWidget, ({ widget }) => {
-  let style: CSSProperties | undefined
-  const height = widget.get('height')
-  if (height) style = { ...style, height }
-  const width = widget.get('width')
-  if (width) style = { ...style, width }
-  if (height) {
-    const objectFit = widget.get('objectFit') === 'cover' ? 'cover' : 'contain'
-    style = { ...style, objectFit }
-  }
-
   // `inline-block` undoes Tailwind Preflight's `img { display: block }`
-  // so the parent's `text-center` / `text-end` aligns the image.
+  // so the style's `textAlign` on the WidgetTag aligns the image.
   const classNames = ['inline-block']
   if (widget.get('roundCorners')) classNames.push('rounded-portal')
 
   return (
-    <WidgetTag className={alignmentClassName(widget.get('alignment'))}>
+    <WidgetTag withStyle>
       <LinkWrapper link={widget.get('link')}>
         <ImageTag
           alt={
@@ -39,7 +27,7 @@ provideComponent(ImageWidget, ({ widget }) => {
           className={classNames.join(' ')}
           attribute="image"
           content={widget}
-          style={style}
+          withStyle={widget.get('imageStyle')}
         />
       </LinkWrapper>
     </WidgetTag>

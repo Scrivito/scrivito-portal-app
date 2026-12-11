@@ -1,5 +1,6 @@
 import { load, Obj, type Style, type Widget } from 'scrivito'
 import { HeadlineWidget } from '../Widgets/HeadlineWidget/HeadlineWidgetClass'
+import { ImageWidget } from '../Widgets/ImageWidget/ImageWidgetClass'
 import { TextWidget } from '../Widgets/TextWidget/TextWidgetClass'
 
 /** The SDK's Style class exposes this method only internally. */
@@ -25,6 +26,7 @@ async function migrateV6toV7() {
 
 function migrateWidget(widget: Widget) {
   migrateHeadlineWidget(widget)
+  migrateImageWidget(widget)
   migrateTextWidget(widget)
 }
 
@@ -64,6 +66,42 @@ function migrateHeadlineWidget(widget: Widget) {
     headlineStyle: style,
     margin: null,
     uppercase: false,
+  })
+}
+
+function migrateImageWidget(widget: Widget) {
+  if (!(widget instanceof ImageWidget)) return
+
+  const alignment = widget.get('alignment') as string | null
+  const height = widget.get('height') as string
+  const objectFit = widget.get('objectFit') as string | null
+  const width = widget.get('width') as string
+  if (!alignment && !height && !objectFit && !width) return
+
+  let style = widget.get('style') as MigrationStyle
+  if (alignment === 'center' || alignment === 'right') {
+    style = style.set('textAlign', alignment)
+  }
+
+  let imageStyle = widget.get('imageStyle') as MigrationStyle
+  if (width) imageStyle = imageStyle.set('width', width)
+  if (height) {
+    imageStyle = imageStyle.set('height', height)
+
+    // objectFit only had an effect with a height, defaulting to contain.
+    imageStyle = imageStyle.set(
+      'objectFit',
+      objectFit === 'cover' ? 'cover' : 'contain',
+    )
+  }
+
+  widget.update({
+    alignment: null,
+    height: '',
+    imageStyle,
+    objectFit: null,
+    style,
+    width: '',
   })
 }
 
