@@ -4,6 +4,7 @@ import { CurrentPageMetadata } from './Components/CurrentPageMetadata'
 import { ErrorBoundary } from './Components/ErrorBoundary'
 import { Favicon } from './Components/Favicon'
 import { NotFoundErrorPage } from './Components/NotFoundErrorPage'
+import { CurrentPageTracking } from './Components/PageTracking'
 import { Toasts } from './Components/Toasts'
 import { DesignAdjustments } from './Components/DesignAdjustments'
 import { SinglePageSite } from './Components/SinglePageSite'
@@ -23,6 +24,7 @@ export function App({
             <CurrentPage />
             <NotFoundErrorPage />
             <CurrentPageMetadata />
+            <CurrentPageTracking />
           </SinglePageSite>
         </DesignAdjustments>
         <Toasts />
