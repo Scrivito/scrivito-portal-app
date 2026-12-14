@@ -14,7 +14,6 @@ import { alternativeTextForObj } from '../../utils/alternativeTextForObj'
 import { backgroundClassName } from '../../utils/theme/backgroundClassName'
 import { ImageOrVideo, TogglePlayPauseRef } from '../../Components/ImageOrVideo'
 import { useRef } from 'react'
-import './CardWidgetComponent.css'
 
 provideComponent(CardWidget, ({ widget }) => {
   const cardBodyClassNames: string[] = ['card-body']
@@ -32,8 +31,6 @@ provideComponent(CardWidget, ({ widget }) => {
   const backgroundColor = widget.get('backgroundColor') || 'white'
   cardClassNames.push(backgroundClassName(backgroundColor))
   if (backgroundColor === 'transparent') cardClassNames.push('shadow-none')
-
-  if (widget.get('cardExtended')) cardClassNames.push('card-widget-extended')
 
   return (
     <WidgetTag

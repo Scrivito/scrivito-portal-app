@@ -31,10 +31,6 @@ provideEditingConfig(CardWidget, {
       title: 'Background image or video',
     },
     image: { title: 'Top image' },
-    cardExtended: {
-      title: 'Card extended',
-      description: 'Only works in column widgets',
-    },
     padding: {
       title: 'Padding',
       description: 'Inner space. Default: p-4',
@@ -50,7 +46,6 @@ provideEditingConfig(CardWidget, {
     'backgroundColor',
     'backgroundImage',
     ['backgroundAnimateOnHover', { enabled: !!widget.get('backgroundImage') }],
-    'cardExtended',
     'padding',
     'margin',
     'showFooter',

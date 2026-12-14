@@ -1,5 +1,6 @@
 import { load, Obj, type Style, type Widget } from 'scrivito'
 import { isHomepage } from '../Objs/Homepage/HomepageObjClass'
+import { CardWidget } from '../Widgets/CardWidget/CardWidgetClass'
 import { HeadlineWidget } from '../Widgets/HeadlineWidget/HeadlineWidgetClass'
 import { ImageWidget } from '../Widgets/ImageWidget/ImageWidgetClass'
 import { TextWidget } from '../Widgets/TextWidget/TextWidgetClass'
@@ -39,6 +40,7 @@ async function migrateV6toV7() {
 }
 
 function migrateWidget(widget: Widget, portalRadius: string) {
+  migrateCardWidget(widget)
   migrateHeadlineWidget(widget)
   migrateImageWidget(widget, portalRadius)
   migrateTextWidget(widget)
@@ -66,6 +68,12 @@ const MARGIN_BOTTOM = {
   'mb-4': '1.5rem',
   'mb-5': '3rem',
 } as const
+
+function migrateCardWidget(widget: Widget) {
+  if (!(widget instanceof CardWidget)) return
+
+  widget.update({ cardExtended: false }) // Dropped without replacement
+}
 
 function migrateHeadlineWidget(widget: Widget) {
   if (!(widget instanceof HeadlineWidget)) return

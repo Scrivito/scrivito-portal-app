@@ -23,7 +23,7 @@ export const CardWidget = provideWidgetClass('CardWidget', {
     ],
     backgroundImage: ['reference', { only: ['Image', 'Video'] }],
     cardBody: 'widgetlist',
-    cardExtended: 'boolean',
+    cardExtended: 'boolean', // TODO: Remove after v7 migration
     cardFooter: 'widgetlist',
     image: ['reference', { only: ['Image'] }],
     linkTo: 'link',
