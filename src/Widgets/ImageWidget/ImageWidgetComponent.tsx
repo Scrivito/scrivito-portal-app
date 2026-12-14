@@ -20,7 +20,7 @@ provideComponent(ImageWidget, ({ widget }) => (
         }
         // `inline-block` undoes Tailwind Preflight's `img { display: block }`
         // so the style's `textAlign` on the WidgetTag aligns the image.
-        className="inline-block"
+        className="inline-block object-contain"
         attribute="image"
         content={widget}
         withStyle={widget.get('imageStyle')}

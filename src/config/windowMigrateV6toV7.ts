@@ -116,11 +116,9 @@ function migrateImageWidget(widget: Widget, portalRadius: string) {
   if (height) {
     imageStyle = imageStyle.set('height', height)
 
-    // objectFit only had an effect with a height, defaulting to contain.
-    imageStyle = imageStyle.set(
-      'objectFit',
-      objectFit === 'cover' ? 'cover' : 'contain',
-    )
+    // objectFit only had an effect with a height.
+    // contain is the default via the object-contain class.
+    if (objectFit === 'cover') imageStyle = imageStyle.set('objectFit', 'cover')
   }
 
   // A radius of 0px is the image's default, which needs no explicit style.
