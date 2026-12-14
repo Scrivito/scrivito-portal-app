@@ -15,6 +15,7 @@ import {
 } from 'scrivito'
 import { ensureString } from '../utils/ensureString'
 import { Loading } from './Loading'
+import { NotFoundErrorPageTracking } from './PageTracking'
 import { defaultSiteVersions } from '../multiSite/defaultSiteVersions'
 import { portalAppSites } from '../multiSite/portalAppSites'
 
@@ -30,6 +31,7 @@ export const NotFoundErrorPage = connect(
     return (
       <ScrivitoNotFoundErrorPage>
         <NotFound />
+        <NotFoundErrorPageTracking />
       </ScrivitoNotFoundErrorPage>
     )
   },

@@ -2,7 +2,7 @@ import { currentUser, getInstanceId, isEditorLoggedIn, load } from 'scrivito'
 
 declare global {
   interface Window {
-    _etr?: { protocol: string }
+    _etr?: { blockPageview?: boolean; protocol: string }
     _etracker?: { setUserEmailAddress: (email: string) => void }
     _etrackerOnReady?: Array<() => void>
   }
@@ -15,14 +15,13 @@ export function configureEtracker() {
   // Copyright (c) 2000-2026 etracker GmbH. All rights reserved.
   // No reproduction, publication or modification allowed without permission.
   // etracker code 6.0
-  window._etr = { protocol: 'https://' }
+  window._etr = { blockPageview: true, protocol: 'https://' }
 
   const script = document.createElement('script')
   script.id = '_etLoader'
   script.type = 'text/javascript'
   script.setAttribute('data-block-cookies', 'true')
   script.setAttribute('data-instance-id', getInstanceId())
-  script.setAttribute('data-page-changed-detection', 'url')
   script.src = 'https://code.etracker.com/code/e.js'
   script.async = true
 
