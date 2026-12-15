@@ -69,10 +69,48 @@ const MARGIN_BOTTOM = {
   'mb-5': '3rem',
 } as const
 
+/** Bootstrap padding classes, as used by former padding attributes */
+const PADDING = {
+  'p-0': '0rem',
+  'p-1': '0.25rem',
+  'p-2': '0.5rem',
+  'p-3': '1rem',
+  'p-4': '1.5rem',
+  'p-5': '3rem',
+} as const
+
 function migrateCardWidget(widget: Widget) {
   if (!(widget instanceof CardWidget)) return
 
-  widget.update({ cardExtended: false }) // Dropped without replacement
+  const margin = widget.get('margin') as keyof typeof MARGIN_BOTTOM | null
+  const padding = widget.get('padding') as keyof typeof PADDING | null
+
+  let style = widget.get('style') as MigrationStyle
+
+  // mb-4 is the card's default, which needs no explicit style.
+  if (margin && margin !== 'mb-4') {
+    style = style.set('marginBottom', MARGIN_BOTTOM[margin])
+  }
+
+  let bodyStyle = widget.get('bodyStyle') as MigrationStyle
+
+  // p-4 is the card body's default, which needs no explicit style.
+  if (padding && padding !== 'p-4') {
+    const value = PADDING[padding]
+    bodyStyle = bodyStyle
+      .set('paddingTop', value)
+      .set('paddingRight', value)
+      .set('paddingBottom', value)
+      .set('paddingLeft', value)
+  }
+
+  widget.update({
+    bodyStyle,
+    cardExtended: false, // Dropped without replacement
+    margin: null,
+    padding: null,
+    style,
+  })
 }
 
 function migrateHeadlineWidget(widget: Widget) {

@@ -22,17 +22,19 @@ export const CardWidget = provideWidgetClass('CardWidget', {
       },
     ],
     backgroundImage: ['reference', { only: ['Image', 'Video'] }],
+    bodyStyle: 'style',
     cardBody: 'widgetlist',
     cardExtended: 'boolean', // TODO: Remove after v7 migration
     cardFooter: 'widgetlist',
     image: ['reference', { only: ['Image'] }],
     linkTo: 'link',
-    padding: ['enum', { values: ['p-0', 'p-1', 'p-2', 'p-3', 'p-4', 'p-5'] }],
     margin: [
       'enum',
       { values: ['mb-0', 'mb-1', 'mb-2', 'mb-3', 'mb-4', 'mb-5'] },
-    ],
+    ], // TODO: Remove after v7 migration
+    padding: ['enum', { values: ['p-0', 'p-1', 'p-2', 'p-3', 'p-4', 'p-5'] }], // TODO: Remove after v7 migration
     showFooter: 'boolean',
+    style: 'style',
   },
   extractTextAttributes: ['cardBody', 'cardFooter'],
 })
