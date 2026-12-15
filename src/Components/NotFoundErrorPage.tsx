@@ -62,7 +62,7 @@ const NotFound = connect(function NotFound() {
       if (await load(() => currentSiteId())) return
       if (await load(() => hasDefaultSite())) return
 
-      location.href = `https://edit.scrivito.com/${location.href}`
+      location.href = `https://web-builder.justrelate.com/${location.href}`
     }
   }, [])
 
