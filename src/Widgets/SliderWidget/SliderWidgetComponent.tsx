@@ -1,50 +1,196 @@
-import { ContentTag, provideComponent } from 'scrivito'
-import { Carousel } from 'react-bootstrap'
+import { ContentTag, isInPlaceEditingActive, provideComponent } from 'scrivito'
+import useEmblaCarousel, {
+  type UseEmblaCarouselType,
+} from 'embla-carousel-react'
+import Autoplay from 'embla-carousel-autoplay'
+import { useEffect, useRef, useState } from 'react'
 import { SliderWidget } from './SliderWidgetClass'
 import { isSlideWidgetInstance } from '../SlideWidget/SlideWidgetClass'
 import { ImageOrVideo, TogglePlayPauseRef } from '../../Components/ImageOrVideo'
-import { useRef } from 'react'
+import { backgroundClassName } from '../../utils/theme/backgroundClassName'
 import { useMotionPreference } from '../../hooks/useMotionPreference'
-import './SliderWidget.scss'
+import './SliderWidget.css'
 
 provideComponent(SliderWidget, ({ widget }) => {
   const motionPreferred = useMotionPreference()
   const autoplay = widget.get('autoplay')
-  const showControls = autoplay ? widget.get('controls') : true
   const intervalMs = Math.round((widget.get('autoplayInterval') ?? 5) * 1000)
   const togglePlayPauseRef = useRef<TogglePlayPauseRef>(null)
 
-  return (
-    <Carousel
-      className={`slider-widget ${widget.get('margin') || 'mb-4'}`}
-      controls={showControls}
-      indicators={showControls}
-      interval={autoplay ? intervalMs : null}
-      keyboard={false}
-      fade={!motionPreferred}
-    >
-      {widget
-        .get('slides')
-        .filter(isSlideWidgetInstance)
-        .map((item) => (
-          <Carousel.Item
-            key={item.id()}
-            style={{ minHeight: `${widget.get('minHeight') || 400}px` }}
-            className={[
-              `bg-${item.get('backgroundColor') || 'transparent'}`,
-              showControls ? 'has-controls' : '',
-            ].join(' ')}
-            onClick={(e) => togglePlayPauseRef.current?.togglePlayPause(e)}
-          >
-            <ImageOrVideo
-              widget={item}
-              attribute="background"
-              togglePlayPauseRef={togglePlayPauseRef}
-            />
+  const slides = widget.get('slides').filter(isSlideWidgetInstance)
+  // With a single slide, the controls would lead nowhere.
+  const showControls =
+    slides.length > 1 && (autoplay ? widget.get('controls') : true)
 
-            <ContentTag content={item} attribute="content" />
-          </Carousel.Item>
-        ))}
-    </Carousel>
+  const jump = !motionPreferred
+  const [emblaRef, emblaApi] = useEmblaCarousel(
+    // Dragging with the mouse would interfere with in-place editing.
+    { loop: true, watchDrag: !isInPlaceEditingActive() },
+    autoplay
+      ? [
+          Autoplay({
+            delay: intervalMs,
+            jump,
+            stopOnInteraction: false,
+            stopOnMouseEnter: true,
+          }),
+        ]
+      : [],
+  )
+
+  const selectedIndex = useSelectedIndex(emblaApi)
+  useActiveSlideHeight(emblaApi)
+
+  const navigate = (scroll: () => void) => {
+    scroll()
+    emblaApi?.plugins().autoplay?.reset()
+  }
+
+  const controlColorClassName =
+    backgroundClassName(
+      slides[selectedIndex]?.get('backgroundColor') || 'transparent',
+    )
+      .split(' ')
+      .find((className) => className.startsWith('text-on-')) ?? ''
+
+  const marginBottom = widget.get('margin') || 'mb-4'
+
+  return (
+    <div
+      className={`slider-widget relative ${tailwindMarginBottomFor(marginBottom)}`}
+    >
+      <div className="overflow-hidden" ref={emblaRef}>
+        <div className="flex touch-pan-y items-start">
+          {slides.map((item, index) => (
+            // The video's own play/pause button provides keyboard access.
+            // eslint-disable-next-line jsx-a11y-x/no-static-element-interactions, jsx-a11y-x/click-events-have-key-events
+            <div
+              key={item.id()}
+              // embla only moves inactive slides off-screen, so hide them from
+              // assistive technology and keyboard focus, as display: none did.
+              inert={index !== selectedIndex}
+              className={`slider-widget-slide ${showControls ? 'has-controls' : ''} ${backgroundClassName(item.get('backgroundColor') || 'transparent')}`}
+              style={{ minHeight: `${widget.get('minHeight') || 400}px` }}
+              onClick={(e) => togglePlayPauseRef.current?.togglePlayPause(e)}
+            >
+              <ImageOrVideo
+                widget={item}
+                attribute="background"
+                togglePlayPauseRef={togglePlayPauseRef}
+              />
+
+              <ContentTag content={item} attribute="content" />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {showControls && (
+        // Not on the root: Transparent slides would inherit the text color.
+        <div className={controlColorClassName}>
+          <button
+            type="button"
+            className="slider-widget-control left-0"
+            onClick={() => navigate(() => emblaApi?.scrollPrev(jump))}
+          >
+            <i className="bi bi-chevron-left bi-2x text-current" aria-hidden />
+            <span className="sr-only">Previous</span>
+          </button>
+          <button
+            type="button"
+            className="slider-widget-control right-0"
+            onClick={() => navigate(() => emblaApi?.scrollNext(jump))}
+          >
+            <i className="bi bi-chevron-right bi-2x text-current" aria-hidden />
+            <span className="sr-only">Next</span>
+          </button>
+
+          <div className="slider-widget-indicators">
+            {slides.map((item, index) => (
+              <button
+                key={item.id()}
+                type="button"
+                aria-label={`Slide ${index + 1}`}
+                aria-current={index === selectedIndex}
+                className="slider-widget-indicator"
+                onClick={() => navigate(() => emblaApi?.scrollTo(index, jump))}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
   )
 })
+
+const tailwindMarginBottomClassNames: Record<string, string> = {
+  'mb-0': 'mb-0',
+  'mb-1': 'mb-1',
+  'mb-2': 'mb-2',
+  'mb-3': 'mb-4',
+  'mb-4': 'mb-6',
+  'mb-5': 'mb-12',
+}
+
+function tailwindMarginBottomFor(marginBottom: string): string {
+  const className = tailwindMarginBottomClassNames[marginBottom]
+  if (className === undefined) {
+    throw new Error(`Unknown margin: ${marginBottom}`)
+  }
+  return className
+}
+
+type EmblaApi = UseEmblaCarouselType[1]
+
+function useSelectedIndex(emblaApi: EmblaApi): number {
+  const [selectedIndex, setSelectedIndex] = useState(0)
+
+  useEffect(() => {
+    if (!emblaApi) return
+
+    const onSelect = () => setSelectedIndex(emblaApi.selectedScrollSnap())
+    onSelect()
+    emblaApi.on('select', onSelect).on('reInit', onSelect)
+
+    return () => {
+      emblaApi.off('select', onSelect).off('reInit', onSelect)
+    }
+  }, [emblaApi])
+
+  return selectedIndex
+}
+
+/**
+ * Sets the height of the slides' container to the active slide's height.
+ *
+ * Not embla's AutoHeight plugin: In v8 it only remeasures when the slide
+ * widths change, so it misses height changes, e.g. by loaded fonts or images.
+ * Upstream calls this by design for v8
+ * (https://github.com/davidjerleke/embla-carousel/issues/910) and fixed it for
+ * v9 (https://github.com/davidjerleke/embla-carousel/discussions/1216).
+ */
+function useActiveSlideHeight(emblaApi: EmblaApi): void {
+  useEffect(() => {
+    if (!emblaApi) return
+
+    const container = emblaApi.containerNode()
+    const setHeight = () => {
+      const slide = emblaApi.slideNodes()[emblaApi.selectedScrollSnap()]
+      if (slide) container.style.height = `${slide.offsetHeight}px`
+    }
+
+    const observer = new ResizeObserver(setHeight)
+    const observeSlides = () => {
+      observer.disconnect()
+      emblaApi.slideNodes().forEach((slide) => observer.observe(slide))
+    }
+
+    observeSlides()
+    emblaApi.on('select', setHeight).on('reInit', observeSlides)
+
+    return () => {
+      emblaApi.off('select', setHeight).off('reInit', observeSlides)
+      observer.disconnect()
+    }
+  }, [emblaApi])
+}
