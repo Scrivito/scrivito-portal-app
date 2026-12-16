@@ -2,7 +2,7 @@
 
 .slider-widget {
   .slider-widget-slide {
-    @apply relative z-[1] min-w-0 flex-none basis-full overflow-hidden p-6;
+    @apply relative z-[1] min-h-[inherit] min-w-0 flex-none basis-full overflow-hidden p-6;
 
     /* Keeps the content clear of the overlaid arrows and indicators. */
     &.has-controls {

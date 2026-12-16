@@ -1,4 +1,9 @@
-import { ContentTag, isInPlaceEditingActive, provideComponent } from 'scrivito'
+import {
+  ContentTag,
+  isInPlaceEditingActive,
+  provideComponent,
+  WidgetTag,
+} from 'scrivito'
 import useEmblaCarousel, {
   type UseEmblaCarouselType,
 } from 'embla-carousel-react'
@@ -53,14 +58,13 @@ provideComponent(SliderWidget, ({ widget }) => {
       .split(' ')
       .find((className) => className.startsWith('text-on-')) ?? ''
 
-  const marginBottom = widget.get('margin') || 'mb-4'
-
   return (
-    <div
-      className={`slider-widget relative ${tailwindMarginBottomFor(marginBottom)}`}
-    >
-      <div className="overflow-hidden" ref={emblaRef}>
-        <div className="flex touch-pan-y items-start">
+    <WidgetTag className="slider-widget relative mb-6 min-h-[400px]" withStyle>
+      <div
+        className="min-h-[inherit] overflow-hidden rounded-[inherit]"
+        ref={emblaRef}
+      >
+        <div className="flex min-h-[inherit] touch-pan-y items-start">
           {slides.map((item, index) => (
             // The video's own play/pause button provides keyboard access.
             // eslint-disable-next-line jsx-a11y-x/no-static-element-interactions, jsx-a11y-x/click-events-have-key-events
@@ -70,7 +74,6 @@ provideComponent(SliderWidget, ({ widget }) => {
               // assistive technology and keyboard focus, as display: none did.
               inert={index !== selectedIndex}
               className={`slider-widget-slide ${showControls ? 'has-controls' : ''} ${backgroundClassName(item.get('backgroundColor') || 'transparent')}`}
-              style={{ minHeight: `${widget.get('minHeight') || 400}px` }}
               onClick={(e) => togglePlayPauseRef.current?.togglePlayPause(e)}
             >
               <ImageOrVideo
@@ -119,26 +122,9 @@ provideComponent(SliderWidget, ({ widget }) => {
           </div>
         </div>
       )}
-    </div>
+    </WidgetTag>
   )
 })
-
-const tailwindMarginBottomClassNames: Record<string, string> = {
-  'mb-0': 'mb-0',
-  'mb-1': 'mb-1',
-  'mb-2': 'mb-2',
-  'mb-3': 'mb-4',
-  'mb-4': 'mb-6',
-  'mb-5': 'mb-12',
-}
-
-function tailwindMarginBottomFor(marginBottom: string): string {
-  const className = tailwindMarginBottomClassNames[marginBottom]
-  if (className === undefined) {
-    throw new Error(`Unknown margin: ${marginBottom}`)
-  }
-  return className
-}
 
 type EmblaApi = UseEmblaCarouselType[1]
 
