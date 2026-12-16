@@ -3,6 +3,7 @@ import { isHomepage } from '../Objs/Homepage/HomepageObjClass'
 import { CardWidget } from '../Widgets/CardWidget/CardWidgetClass'
 import { HeadlineWidget } from '../Widgets/HeadlineWidget/HeadlineWidgetClass'
 import { ImageWidget } from '../Widgets/ImageWidget/ImageWidgetClass'
+import { SectionWidget } from '../Widgets/SectionWidget/SectionWidgetClass'
 import { TextWidget } from '../Widgets/TextWidget/TextWidgetClass'
 
 /** The SDK's Style class exposes this method only internally. */
@@ -43,6 +44,7 @@ function migrateWidget(widget: Widget, portalRadius: string) {
   migrateCardWidget(widget, portalRadius)
   migrateHeadlineWidget(widget)
   migrateImageWidget(widget, portalRadius)
+  migrateSectionWidget(widget)
   migrateTextWidget(widget)
 }
 
@@ -261,6 +263,43 @@ function migrateImageWidget(widget: Widget, portalRadius: string) {
     roundCorners: false,
     style,
     width: '',
+  })
+}
+
+function migrateSectionWidget(widget: Widget) {
+  if (!(widget instanceof SectionWidget)) return
+
+  let style = widget.get('style') as MigrationStyle
+
+  // With showPadding, the section had the vertical padding, which is now its
+  // default via the py-12 class and needs no explicit style.
+  if (!widget.get('showPadding')) {
+    style = style.set('paddingTop', '0rem').set('paddingBottom', '0rem')
+  }
+
+  let contentStyle = widget.get('contentStyle') as MigrationStyle
+
+  // fixed is the content's default via the container class, which needs no
+  // explicit style. The other widths lift its max-width, 100% also its padding.
+  const containerWidth = widget.get('containerWidth')
+  if (containerWidth === '95-percent') {
+    contentStyle = contentStyle.set('maxWidth', '100%')
+  } else if (containerWidth === '100-percent') {
+    contentStyle = contentStyle
+      .set('maxWidth', '100%')
+      .set('paddingLeft', '0rem')
+      .set('paddingRight', '0rem')
+  }
+
+  widget.update({
+    containerWidth: null,
+    contentStyle,
+    // showPadding is no longer rendered, but is not cleared on purpose: A
+    // cleared showPadding reads as a section without padding, so running the
+    // migration again would set a zero padding on every section. With true, a
+    // rerun leaves the section as it is.
+    showPadding: true,
+    style,
   })
 }
 

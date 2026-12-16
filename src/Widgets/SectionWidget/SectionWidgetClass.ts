@@ -22,12 +22,14 @@ export const SectionWidget = provideWidgetClass('SectionWidget', {
       },
     ],
     backgroundImage: ['reference', { only: ['Image', 'Video'] }],
-    content: 'widgetlist',
-    showPadding: 'boolean',
     containerWidth: [
       'enum',
       { values: ['fixed', '95-percent', '100-percent'] },
-    ],
+    ], // TODO: Remove after v7 migration
+    content: 'widgetlist',
+    contentStyle: 'style',
+    showPadding: 'boolean', // TODO: Remove after v7 migration
+    style: 'style',
   },
   extractTextAttributes: ['content'],
 })
