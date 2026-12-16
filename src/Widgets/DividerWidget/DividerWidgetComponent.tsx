@@ -1,6 +1,6 @@
-import { provideComponent } from 'scrivito'
+import { provideComponent, WidgetTag } from 'scrivito'
 import { DividerWidget } from './DividerWidgetClass'
 
-provideComponent(DividerWidget, () => {
-  return <div className="border-t border-neutral-200"></div>
-})
+provideComponent(DividerWidget, () => (
+  <WidgetTag className="border-t border-neutral-200" withStyle />
+))
