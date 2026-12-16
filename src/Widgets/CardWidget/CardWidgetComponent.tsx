@@ -59,14 +59,14 @@ provideComponent(CardWidget, ({ widget }) => {
       <LinkOrNotTag
         link={widget.get('linkTo')}
         className="card-body p-6"
-        withStyle={widget.get('cardBodyStyle')}
+        withStyle={widget.get('contentStyle')}
       >
-        <ContentTag content={widget} attribute="cardBody" />
+        <ContentTag content={widget} attribute="content" />
       </LinkOrNotTag>
 
       {widget.get('showFooter') && (
         <LinkOrNotTag link={widget.get('linkTo')} className="card-footer">
-          <ContentTag content={widget} attribute="cardFooter" />
+          <ContentTag content={widget} attribute="footer" />
         </LinkOrNotTag>
       )}
     </WidgetTag>

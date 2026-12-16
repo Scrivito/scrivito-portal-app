@@ -18,11 +18,12 @@ provideEditingConfig(ImageWidget, {
     imageFromDataItem: {
       title: 'Show image from data item?',
     },
-    imageStyle: { kind: 'replaced' },
+    imageStyle: { kind: 'replaced', title: 'Image' },
     link: {
       title: 'Link (optional)',
       description: 'The page to open after clicking the image.',
     },
+    style: { title: 'Container' },
   },
   properties: ['alternativeText', 'link'],
 })
