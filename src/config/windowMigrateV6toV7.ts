@@ -99,21 +99,32 @@ function migrateCardWidget(widget: Widget, portalRadius: string) {
     style = style.set('marginBottom', MARGIN_BOTTOM[margin])
   }
 
-  let cardBodyStyle = widget.get('cardBodyStyle') as MigrationStyle
+  let contentStyle = widget.get('contentStyle') as MigrationStyle
 
   // p-4 is the card body's default, which needs no explicit style.
   if (padding && padding !== 'p-4') {
     const value = PADDING[padding]
-    cardBodyStyle = cardBodyStyle
+    contentStyle = contentStyle
       .set('paddingTop', value)
       .set('paddingRight', value)
       .set('paddingBottom', value)
       .set('paddingLeft', value)
   }
 
+  // cardBody and cardFooter are renamed to content and footer, like the
+  // widget lists of other widgets. Emptying them makes a rerun a no-op.
+  const cardBody = widget.get('cardBody') as Widget[]
+  const cardFooter = widget.get('cardFooter') as Widget[]
+  const content = widget.get('content') as Widget[]
+  const footer = widget.get('footer') as Widget[]
+
   widget.update({
-    cardBodyStyle,
+    cardBody: [],
     cardExtended: false, // Dropped without replacement
+    cardFooter: [],
+    content: [...content, ...cardBody],
+    contentStyle,
+    footer: [...footer, ...cardFooter],
     margin: null,
     padding: null,
     style,
