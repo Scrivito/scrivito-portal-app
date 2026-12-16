@@ -4,6 +4,7 @@ import { CardWidget } from '../Widgets/CardWidget/CardWidgetClass'
 import { HeadlineWidget } from '../Widgets/HeadlineWidget/HeadlineWidgetClass'
 import { ImageWidget } from '../Widgets/ImageWidget/ImageWidgetClass'
 import { SectionWidget } from '../Widgets/SectionWidget/SectionWidgetClass'
+import { SpaceWidget } from '../Widgets/SpaceWidget/SpaceWidgetClass'
 import { TextWidget } from '../Widgets/TextWidget/TextWidgetClass'
 
 /** The SDK's Style class exposes this method only internally. */
@@ -45,6 +46,7 @@ function migrateWidget(widget: Widget, portalRadius: string) {
   migrateHeadlineWidget(widget)
   migrateImageWidget(widget, portalRadius)
   migrateSectionWidget(widget)
+  migrateSpaceWidget(widget)
   migrateTextWidget(widget)
 }
 
@@ -312,6 +314,20 @@ function migrateSectionWidget(widget: Widget) {
     showPadding: true,
     style,
   })
+}
+
+function migrateSpaceWidget(widget: Widget) {
+  if (!(widget instanceof SpaceWidget)) return
+
+  const size = widget.get('size') as number | null
+  if (size === null) return
+
+  // 5rem is the default via the h-20 class, which needs no explicit style.
+  // A size of 0 also rendered the default.
+  let style = widget.get('style') as MigrationStyle
+  if (size && size !== 5) style = style.set('height', `${size}rem`)
+
+  widget.update({ size: null, style })
 }
 
 function migrateTextWidget(widget: Widget) {
