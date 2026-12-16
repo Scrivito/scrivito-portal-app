@@ -5,7 +5,7 @@ import { useRef } from 'react'
 import { backgroundClassName } from '../../utils/theme/backgroundClassName'
 
 provideComponent(SectionWidget, ({ widget }) => {
-  const sectionClassNames = ['py-12']
+  const sectionClassNames = ['flow-root', 'py-12']
   const togglePlayPauseRef = useRef<TogglePlayPauseRef>(null)
 
   const backgroundColor = widget.get('backgroundColor') || 'transparent'
