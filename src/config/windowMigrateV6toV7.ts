@@ -3,6 +3,7 @@ import { isHomepage } from '../Objs/Homepage/HomepageObjClass'
 import { CardWidget } from '../Widgets/CardWidget/CardWidgetClass'
 import { HeadlineWidget } from '../Widgets/HeadlineWidget/HeadlineWidgetClass'
 import { ImageWidget } from '../Widgets/ImageWidget/ImageWidgetClass'
+import { SectionWidget } from '../Widgets/SectionWidget/SectionWidgetClass'
 import { SliderWidget } from '../Widgets/SliderWidget/SliderWidgetClass'
 import { SpaceWidget } from '../Widgets/SpaceWidget/SpaceWidgetClass'
 import { TextWidget } from '../Widgets/TextWidget/TextWidgetClass'
@@ -45,6 +46,7 @@ function migrateWidget(widget: Widget, portalRadius: string) {
   migrateCardWidget(widget, portalRadius)
   migrateHeadlineWidget(widget)
   migrateImageWidget(widget, portalRadius)
+  migrateSectionWidget(widget)
   migrateSliderWidget(widget)
   migrateSpaceWidget(widget)
   migrateTextWidget(widget)
@@ -101,21 +103,32 @@ function migrateCardWidget(widget: Widget, portalRadius: string) {
     style = style.set('marginBottom', MARGIN_BOTTOM[margin])
   }
 
-  let cardBodyStyle = widget.get('cardBodyStyle') as MigrationStyle
+  let contentStyle = widget.get('contentStyle') as MigrationStyle
 
   // p-4 is the card body's default, which needs no explicit style.
   if (padding && padding !== 'p-4') {
     const value = PADDING[padding]
-    cardBodyStyle = cardBodyStyle
+    contentStyle = contentStyle
       .set('paddingTop', value)
       .set('paddingRight', value)
       .set('paddingBottom', value)
       .set('paddingLeft', value)
   }
 
+  // cardBody and cardFooter are renamed to content and footer, like the
+  // widget lists of other widgets. Emptying them makes a rerun a no-op.
+  const cardBody = widget.get('cardBody') as Widget[]
+  const cardFooter = widget.get('cardFooter') as Widget[]
+  const content = widget.get('content') as Widget[]
+  const footer = widget.get('footer') as Widget[]
+
   widget.update({
-    cardBodyStyle,
+    cardBody: [],
     cardExtended: false, // Dropped without replacement
+    cardFooter: [],
+    content: [...content, ...cardBody],
+    contentStyle,
+    footer: [...footer, ...cardFooter],
     margin: null,
     padding: null,
     style,
@@ -265,6 +278,43 @@ function migrateImageWidget(widget: Widget, portalRadius: string) {
     roundCorners: false,
     style,
     width: '',
+  })
+}
+
+function migrateSectionWidget(widget: Widget) {
+  if (!(widget instanceof SectionWidget)) return
+
+  let style = widget.get('style') as MigrationStyle
+
+  // With showPadding, the section had the vertical padding, which is now its
+  // default via the py-12 class and needs no explicit style.
+  if (!widget.get('showPadding')) {
+    style = style.set('paddingTop', '0rem').set('paddingBottom', '0rem')
+  }
+
+  let contentStyle = widget.get('contentStyle') as MigrationStyle
+
+  // fixed is the content's default via the container class, which needs no
+  // explicit style. The other widths lift its max-width, 100% also its padding.
+  const containerWidth = widget.get('containerWidth')
+  if (containerWidth === '95-percent') {
+    contentStyle = contentStyle.set('maxWidth', '100%')
+  } else if (containerWidth === '100-percent') {
+    contentStyle = contentStyle
+      .set('maxWidth', '100%')
+      .set('paddingLeft', '0rem')
+      .set('paddingRight', '0rem')
+  }
+
+  widget.update({
+    containerWidth: null,
+    contentStyle,
+    // showPadding is no longer rendered, but is not cleared on purpose: A
+    // cleared showPadding reads as a section without padding, so running the
+    // migration again would set a zero padding on every section. With true, a
+    // rerun leaves the section as it is.
+    showPadding: true,
+    style,
   })
 }
 

@@ -5,26 +5,17 @@ import { useRef } from 'react'
 import { backgroundClassName } from '../../utils/theme/backgroundClassName'
 
 provideComponent(SectionWidget, ({ widget }) => {
-  const sectionClassNames: string[] = []
+  const sectionClassNames = ['py-12']
   const togglePlayPauseRef = useRef<TogglePlayPauseRef>(null)
 
   const backgroundColor = widget.get('backgroundColor') || 'transparent'
   sectionClassNames.push(backgroundClassName(backgroundColor))
 
-  if (widget.get('showPadding')) sectionClassNames.push('py-12!')
-
-  let contentClassName = 'container mx-auto px-3'
-  if (widget.get('containerWidth') === '95-percent') {
-    contentClassName = 'w-full mx-auto px-3'
-  }
-  if (widget.get('containerWidth') === '100-percent') {
-    contentClassName = ''
-  }
-
   return (
     <WidgetTag
       tag="section"
       className={sectionClassNames.join(' ')}
+      withStyle
       onClick={(e) => togglePlayPauseRef.current?.togglePlayPause(e)}
     >
       <ImageOrVideo
@@ -38,8 +29,9 @@ provideComponent(SectionWidget, ({ widget }) => {
       <ContentTag
         tag="div"
         content={widget}
-        className={contentClassName}
+        className="container"
         attribute="content"
+        withStyle={widget.get('contentStyle')}
       />
     </WidgetTag>
   )

@@ -22,10 +22,12 @@ export const CardWidget = provideWidgetClass('CardWidget', {
       },
     ],
     backgroundImage: ['reference', { only: ['Image', 'Video'] }],
-    cardBody: 'widgetlist',
-    cardBodyStyle: 'style',
+    cardBody: 'widgetlist', // TODO: Remove after v7 migration
     cardExtended: 'boolean', // TODO: Remove after v7 migration
-    cardFooter: 'widgetlist',
+    cardFooter: 'widgetlist', // TODO: Remove after v7 migration
+    content: 'widgetlist',
+    contentStyle: 'style',
+    footer: 'widgetlist',
     image: ['reference', { only: ['Image'] }],
     linkTo: 'link',
     margin: [
@@ -36,5 +38,5 @@ export const CardWidget = provideWidgetClass('CardWidget', {
     showFooter: 'boolean',
     style: 'style',
   },
-  extractTextAttributes: ['cardBody', 'cardFooter'],
+  extractTextAttributes: ['content', 'footer'],
 })
