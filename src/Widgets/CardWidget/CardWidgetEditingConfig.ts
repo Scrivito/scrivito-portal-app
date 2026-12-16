@@ -30,7 +30,7 @@ provideEditingConfig(CardWidget, {
     backgroundImage: {
       title: 'Background image or video',
     },
-    bodyStyle: { title: 'Card body' },
+    cardBodyStyle: { title: 'Card body' },
     image: { title: 'Top image' },
   },
   properties: (widget) => [
