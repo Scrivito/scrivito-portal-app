@@ -4,6 +4,7 @@ import { CardWidget } from '../Widgets/CardWidget/CardWidgetClass'
 import { HeadlineWidget } from '../Widgets/HeadlineWidget/HeadlineWidgetClass'
 import { ImageWidget } from '../Widgets/ImageWidget/ImageWidgetClass'
 import { SectionWidget } from '../Widgets/SectionWidget/SectionWidgetClass'
+import { SliderWidget } from '../Widgets/SliderWidget/SliderWidgetClass'
 import { SpaceWidget } from '../Widgets/SpaceWidget/SpaceWidgetClass'
 import { TextWidget } from '../Widgets/TextWidget/TextWidgetClass'
 
@@ -46,6 +47,7 @@ function migrateWidget(widget: Widget, portalRadius: string) {
   migrateHeadlineWidget(widget)
   migrateImageWidget(widget, portalRadius)
   migrateSectionWidget(widget)
+  migrateSliderWidget(widget)
   migrateSpaceWidget(widget)
   migrateTextWidget(widget)
 }
@@ -314,6 +316,28 @@ function migrateSectionWidget(widget: Widget) {
     showPadding: true,
     style,
   })
+}
+
+function migrateSliderWidget(widget: Widget) {
+  if (!(widget instanceof SliderWidget)) return
+
+  const margin = widget.get('margin') as keyof typeof MARGIN_BOTTOM | null
+  const minHeight = widget.get('minHeight') as number | null
+  if (!margin && minHeight === null) return
+
+  let style = widget.get('style') as MigrationStyle
+
+  // mb-4 is the slider's default, which needs no explicit style.
+  if (margin && margin !== 'mb-4') {
+    style = style.set('marginBottom', MARGIN_BOTTOM[margin])
+  }
+
+  // 400px (also used for 0) is the slider's default, which needs no style.
+  if (minHeight && minHeight !== 400) {
+    style = style.set('minHeight', `${minHeight}px`)
+  }
+
+  widget.update({ margin: null, minHeight: null, style })
 }
 
 function migrateSpaceWidget(widget: Widget) {

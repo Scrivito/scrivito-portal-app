@@ -1,0 +1,28 @@
+@reference '../../assets/stylesheets/index.css';
+
+.slider-widget {
+  .slider-widget-slide {
+    @apply relative z-[1] min-h-[inherit] min-w-0 flex-none basis-full overflow-hidden p-6;
+
+    /* Keeps the content clear of the overlaid arrows and indicators. */
+    &.has-controls {
+      @apply px-[15%] pb-[calc(23px+1rem)];
+    }
+  }
+
+  .slider-widget-control {
+    @apply absolute inset-y-0 z-[2] flex w-[15%] cursor-pointer items-center justify-center opacity-50 transition-opacity hover:opacity-90 focus-visible:opacity-90;
+  }
+
+  .slider-widget-indicators {
+    @apply absolute inset-x-0 bottom-0 z-[2] mb-4 flex justify-center;
+  }
+
+  .slider-widget-indicator {
+    @apply mx-[3px] box-content h-[3px] w-[30px] cursor-pointer border-y-[10px] border-transparent bg-current bg-clip-padding opacity-50 transition-opacity duration-600;
+
+    &[aria-current='true'] {
+      @apply opacity-100;
+    }
+  }
+}
