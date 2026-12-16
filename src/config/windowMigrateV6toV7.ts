@@ -1,5 +1,6 @@
 import { load, Obj, type Style, type Widget } from 'scrivito'
 import { isHomepage } from '../Objs/Homepage/HomepageObjClass'
+import { CardWidget } from '../Widgets/CardWidget/CardWidgetClass'
 import { HeadlineWidget } from '../Widgets/HeadlineWidget/HeadlineWidgetClass'
 import { ImageWidget } from '../Widgets/ImageWidget/ImageWidgetClass'
 import { TextWidget } from '../Widgets/TextWidget/TextWidgetClass'
@@ -39,6 +40,7 @@ async function migrateV6toV7() {
 }
 
 function migrateWidget(widget: Widget, portalRadius: string) {
+  migrateCardWidget(widget, portalRadius)
   migrateHeadlineWidget(widget)
   migrateImageWidget(widget, portalRadius)
   migrateTextWidget(widget)
@@ -66,6 +68,127 @@ const MARGIN_BOTTOM = {
   'mb-4': '1.5rem',
   'mb-5': '3rem',
 } as const
+
+/** Bootstrap padding classes, as used by former padding attributes */
+const PADDING = {
+  'p-0': '0rem',
+  'p-1': '0.25rem',
+  'p-2': '0.5rem',
+  'p-3': '1rem',
+  'p-4': '1.5rem',
+  'p-5': '3rem',
+} as const
+
+function migrateCardWidget(widget: Widget, portalRadius: string) {
+  if (!(widget instanceof CardWidget)) return
+
+  if (isImageOnlyCard(widget)) {
+    convertCardToImageWidget(widget, portalRadius)
+    return
+  }
+
+  const margin = widget.get('margin') as keyof typeof MARGIN_BOTTOM | null
+  const padding = widget.get('padding') as keyof typeof PADDING | null
+
+  let style = widget.get('style') as MigrationStyle
+
+  // mb-4 is the card's default, which needs no explicit style.
+  if (margin && margin !== 'mb-4') {
+    style = style.set('marginBottom', MARGIN_BOTTOM[margin])
+  }
+
+  let cardBodyStyle = widget.get('cardBodyStyle') as MigrationStyle
+
+  // p-4 is the card body's default, which needs no explicit style.
+  if (padding && padding !== 'p-4') {
+    const value = PADDING[padding]
+    cardBodyStyle = cardBodyStyle
+      .set('paddingTop', value)
+      .set('paddingRight', value)
+      .set('paddingBottom', value)
+      .set('paddingLeft', value)
+  }
+
+  widget.update({
+    cardBodyStyle,
+    cardExtended: false, // Dropped without replacement
+    margin: null,
+    padding: null,
+    style,
+  })
+}
+
+/** A card that shows nothing but its top image */
+function isImageOnlyCard(card: InstanceType<typeof CardWidget>): boolean {
+  return (
+    !!card.get('image') &&
+    card.get('cardBody').length === 0 &&
+    !card.get('showFooter') &&
+    !card.get('backgroundImage') &&
+    card.get('backgroundColor') === 'transparent' &&
+    card.get('padding') === 'p-0'
+  )
+}
+
+/**
+ * Replaces an image-only card by an ImageWidget, which shows the image the
+ * same way: 200px high, filling the width (object-cover) and with the card's
+ * rounded corners. The transparent card had no shadow and its empty body has
+ * no height, so only the card's margin remains.
+ */
+function convertCardToImageWidget(
+  card: InstanceType<typeof CardWidget>,
+  portalRadius: string,
+) {
+  const image = new ImageWidget({
+    image: card.get('image'),
+    link: card.get('linkTo'),
+  })
+  replaceWidget(card, image)
+
+  // A new widget's attributes can only be read after it has been saved.
+  let imageStyle = (image.get('imageStyle') as MigrationStyle)
+    .set('width', '100%')
+    .set('height', '200px')
+    .set('objectFit', 'cover')
+
+  // A radius of 0px is the image's default, which needs no explicit style.
+  if (portalRadius !== '0px') {
+    imageStyle = imageStyle
+      .set('borderTopLeftRadius', portalRadius)
+      .set('borderTopRightRadius', portalRadius)
+      .set('borderBottomRightRadius', portalRadius)
+      .set('borderBottomLeftRadius', portalRadius)
+  }
+
+  // mb-0 equals the image's default, which needs no explicit style.
+  const margin =
+    (card.get('margin') as keyof typeof MARGIN_BOTTOM | null) ?? 'mb-4'
+  let style = image.get('style') as MigrationStyle
+  if (margin !== 'mb-0') {
+    style = style.set('marginBottom', MARGIN_BOTTOM[margin])
+  }
+
+  image.update({ imageStyle, style })
+}
+
+/** Puts the replacement at the widget's place in its container. */
+function replaceWidget(widget: Widget, replacement: Widget) {
+  const container = widget.container()
+
+  for (const [name, [type]] of Object.entries(
+    container.attributeDefinitions(),
+  )) {
+    if (type !== 'widgetlist') continue
+
+    const widgets = container.get(name) as Widget[]
+    const index = widgets.findIndex((w) => w.id() === widget.id())
+    if (index === -1) continue
+
+    container.update({ [name]: widgets.toSpliced(index, 1, replacement) })
+    return
+  }
+}
 
 function migrateHeadlineWidget(widget: Widget) {
   if (!(widget instanceof HeadlineWidget)) return

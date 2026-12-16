@@ -77,6 +77,10 @@ const Column = connect(function Column({
         ? responsiveColSpanClass(normalizedColSize)
         : colSpanClass(normalizedColSize),
     )
+    // Like flex columns: A single widget fills the column's full height.
+    if (isStretch && columnWidget.get('content').length < 2) {
+      classNames.push('grid')
+    }
   }
 
   return (

@@ -30,19 +30,8 @@ provideEditingConfig(CardWidget, {
     backgroundImage: {
       title: 'Background image or video',
     },
+    cardBodyStyle: { title: 'Card body' },
     image: { title: 'Top image' },
-    cardExtended: {
-      title: 'Card extended',
-      description: 'Only works in column widgets',
-    },
-    padding: {
-      title: 'Padding',
-      description: 'Inner space. Default: p-4',
-    },
-    margin: {
-      title: 'Margin',
-      description: 'Space below the widget. Default: mb-4',
-    },
   },
   properties: (widget) => [
     'linkTo',
@@ -50,14 +39,9 @@ provideEditingConfig(CardWidget, {
     'backgroundColor',
     'backgroundImage',
     ['backgroundAnimateOnHover', { enabled: !!widget.get('backgroundImage') }],
-    'cardExtended',
-    'padding',
-    'margin',
     'showFooter',
   ],
   initialContent: {
     backgroundColor: 'white',
-    margin: 'mb-4',
-    padding: 'p-4',
   },
 })
