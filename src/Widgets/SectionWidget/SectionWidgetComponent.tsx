@@ -29,7 +29,7 @@ provideComponent(SectionWidget, ({ widget }) => {
       <ContentTag
         tag="div"
         content={widget}
-        className="container"
+        className="container flow-root"
         attribute="content"
         withStyle={widget.get('contentStyle')}
       />
