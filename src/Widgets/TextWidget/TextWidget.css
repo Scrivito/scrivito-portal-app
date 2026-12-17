@@ -1,0 +1,16 @@
+@reference '../../assets/stylesheets/index.css';
+
+/* Same layer order as Tailwind, since this file is loaded before index.css */
+@layer theme, base, components, utilities;
+
+@layer components {
+  /* "revert" brings back the browser's list markers, which preflight removes */
+  .text-widget :is(ul, ol) {
+    @apply mb-4 pl-8;
+    list-style: revert;
+  }
+
+  .text-widget :is(ul, ol) :is(ul, ol) {
+    @apply mb-0;
+  }
+}
