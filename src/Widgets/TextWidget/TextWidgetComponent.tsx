@@ -6,7 +6,7 @@ provideComponent(TextWidget, ({ widget }) => (
     attribute="text"
     content={widget}
     tag="div"
-    className="flow-root"
+    className="mb-4 flow-root [&>:last-child]:mb-0"
     withStyle
   />
 ))
