@@ -7,12 +7,12 @@ provideComponent(PageTitleWidget, ({ widget }) => {
 
   return (
     <div className="text-left">
-      <h1 className="h3 m-0 flex flex-col items-start">
+      <h1 className="h3 m-0 leading-[calc(1.2em+26px)]">
         <ContentTag
           content={currentPage()}
           attribute="title"
           tag="span"
-          className={`my-[3px] px-[15px] py-[10px] ${backgroundClassName(backgroundColor)}`}
+          className={`box-decoration-clone px-[15px] py-[10px] ${backgroundClassName(backgroundColor)}`}
           withStyle={widget.get('style')}
         />
       </h1>
