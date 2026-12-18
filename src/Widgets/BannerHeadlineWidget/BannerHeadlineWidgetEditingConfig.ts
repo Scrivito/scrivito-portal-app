@@ -23,6 +23,7 @@ provideEditingConfig(BannerHeadlineWidget, {
         { value: 'danger', title: 'Danger' },
       ],
     },
+    headlineStyle: { kind: 'inline' },
     style: {
       title: 'Style',
       description: 'Default: Heading 2',

@@ -10,13 +10,13 @@ provideComponent(BannerHeadlineWidget, ({ widget }) => {
   return (
     <WidgetTag
       tag={tag(widget.get('level'), style)}
-      className={`${style} m-0 flex flex-col items-start`}
+      className={`${style} m-0 leading-[calc(1.2em+26px)]`}
     >
       <ContentTag
         content={widget}
         attribute="headline"
         tag="span"
-        className={`my-[3px] px-[15px] py-[10px] ${backgroundClassName(backgroundColor)}`}
+        className={`box-decoration-clone px-[15px] py-[10px] ${backgroundClassName(backgroundColor)}`}
         withStyle={widget.get('headlineStyle')}
       />
     </WidgetTag>
