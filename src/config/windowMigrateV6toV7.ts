@@ -4,6 +4,7 @@ import { ButtonWidget } from '../Widgets/ButtonWidget/ButtonWidgetClass'
 import { CardWidget } from '../Widgets/CardWidget/CardWidgetClass'
 import { HeadlineWidget } from '../Widgets/HeadlineWidget/HeadlineWidgetClass'
 import { ImageWidget } from '../Widgets/ImageWidget/ImageWidgetClass'
+import { LogInButtonWidget } from '../Widgets/LogInButtonWidget/LogInButtonWidgetClass'
 import { SectionWidget } from '../Widgets/SectionWidget/SectionWidgetClass'
 import { SpaceWidget } from '../Widgets/SpaceWidget/SpaceWidgetClass'
 import { TextWidget } from '../Widgets/TextWidget/TextWidgetClass'
@@ -43,7 +44,7 @@ async function migrateV6toV7() {
 }
 
 function migrateWidget(widget: Widget, portalRadius: string) {
-  migrateButtonWidget(widget)
+  migrateButtonWidgets(widget)
   migrateCardWidget(widget, portalRadius)
   migrateHeadlineWidget(widget)
   migrateImageWidget(widget, portalRadius)
@@ -85,8 +86,14 @@ const PADDING = {
   'p-5': '3rem',
 } as const
 
-function migrateButtonWidget(widget: Widget) {
-  if (!(widget instanceof ButtonWidget)) return
+function migrateButtonWidgets(widget: Widget) {
+  if (
+    ![ButtonWidget, LogInButtonWidget].some(
+      (widgetClass) => widget instanceof widgetClass,
+    )
+  ) {
+    return
+  }
 
   const alignment = widget.get('alignment') as string | null
   const buttonSize = widget.get('buttonSize') as string | null
