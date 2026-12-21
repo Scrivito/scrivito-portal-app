@@ -1,16 +1,25 @@
 import { createContext } from 'react'
-import { ContentTag, provideComponent } from 'scrivito'
+import { ContentTag, provideComponent, Style } from 'scrivito'
 import { TickListWidget } from './TickListWidgetClass'
 
-export const TickListIconContext = createContext('')
+export const TickListIconContext = createContext<{
+  icon: string
+  iconStyle: Style | null
+}>({ icon: '', iconStyle: null })
 
 provideComponent(TickListWidget, ({ widget }) => (
-  <TickListIconContext value={widget.get('icon') || 'bi-check'}>
+  <TickListIconContext
+    value={{
+      icon: widget.get('icon') || 'bi-check',
+      iconStyle: widget.get('iconStyle'),
+    }}
+  >
     <ContentTag
       tag="ul"
       className="mb-[0.7rem]"
       content={widget}
       attribute="items"
+      withStyle
     />
   </TickListIconContext>
 ))
