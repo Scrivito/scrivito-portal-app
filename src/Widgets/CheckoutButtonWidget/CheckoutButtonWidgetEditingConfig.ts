@@ -7,16 +7,6 @@ provideEditingConfig(CheckoutButtonWidget, {
   attributes: {
     buttonText: { title: 'Button text' },
     successMessage: { title: 'Success Message' },
-    alignment: {
-      title: 'Alignment',
-      description: 'Default: Center',
-      values: [
-        { value: 'left', title: 'Left' },
-        { value: 'center', title: 'Center' },
-        { value: 'right', title: 'Right' },
-        { value: 'block', title: 'Full width' },
-      ],
-    },
     buttonColor: {
       title: 'Background color',
       description: 'Default: Primary color',
@@ -27,23 +17,13 @@ provideEditingConfig(CheckoutButtonWidget, {
         { value: 'btn-outline-secondary', title: 'Secondary outline color' },
       ],
     },
-    buttonSize: {
-      title: 'Button size',
-      description: 'Default: medium',
-    },
+    buttonStyle: { title: 'Button' },
+    style: { title: 'Container' },
   },
   thumbnail: Thumbnail,
-  properties: [
-    'buttonText',
-    'successMessage',
-    'alignment',
-    'buttonColor',
-    'buttonSize',
-  ],
+  properties: ['buttonText', 'successMessage', 'buttonColor'],
   initialContent: {
-    alignment: 'center',
     buttonColor: 'btn-primary',
-    buttonSize: 'medium',
     buttonText: 'Request quote',
     successMessage:
       "Quote sent! Thank you for your interest. We'll get back to you soon.",

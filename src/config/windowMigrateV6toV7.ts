@@ -2,6 +2,7 @@ import { load, Obj, type Style, type Widget } from 'scrivito'
 import { isHomepage } from '../Objs/Homepage/HomepageObjClass'
 import { ButtonWidget } from '../Widgets/ButtonWidget/ButtonWidgetClass'
 import { CardWidget } from '../Widgets/CardWidget/CardWidgetClass'
+import { CheckoutButtonWidget } from '../Widgets/CheckoutButtonWidget/CheckoutButtonWidgetClass'
 import { HeadlineWidget } from '../Widgets/HeadlineWidget/HeadlineWidgetClass'
 import { ImageWidget } from '../Widgets/ImageWidget/ImageWidgetClass'
 import { LogInButtonWidget } from '../Widgets/LogInButtonWidget/LogInButtonWidgetClass'
@@ -88,7 +89,7 @@ const PADDING = {
 
 function migrateButtonWidgets(widget: Widget) {
   if (
-    ![ButtonWidget, LogInButtonWidget].some(
+    ![ButtonWidget, CheckoutButtonWidget, LogInButtonWidget].some(
       (widgetClass) => widget instanceof widgetClass,
     )
   ) {
