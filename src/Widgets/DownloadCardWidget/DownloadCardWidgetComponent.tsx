@@ -4,6 +4,7 @@ import {
   LinkTag,
   ContentTag,
   isInPlaceEditingActive,
+  styleTagProps,
 } from 'scrivito'
 import { DownloadCardWidget } from './DownloadCardWidgetClass'
 import { backgroundClassName } from '../../utils/theme/backgroundClassName'
@@ -16,7 +17,10 @@ provideComponent(DownloadCardWidget, ({ widget }) => {
         attribute="label"
         className="text-[0.65rem] font-bold uppercase"
       />
-      <div className={`card mb-6 ${backgroundClassName('white')}`}>
+      <div
+        className={`card mb-6 ${backgroundClassName('white')}`}
+        {...styleTagProps(widget)}
+      >
         <LinkTag to={widget.get('link')} draggable={!isInPlaceEditingActive()}>
           <div className="card-body p-2">
             <div className="flex">
@@ -27,6 +31,7 @@ provideComponent(DownloadCardWidget, ({ widget }) => {
                       widget.get('icon') || 'bi-filetype-pdf'
                     } m-auto text-[2.5em] leading-none text-inherit`}
                     aria-hidden="true"
+                    {...styleTagProps(widget.get('iconStyle'))}
                   ></i>
                 </div>
               </div>

@@ -6,6 +6,10 @@ import { ScrivitoBootstrapIconPicker } from '@justrelate/icon-picker'
 provideEditingConfig(DownloadCardWidget, {
   title: 'Download Card',
   thumbnail: Thumbnail,
+  attributes: {
+    iconStyle: { kind: 'inline', title: 'Icon' },
+    style: { title: 'Card' },
+  },
   properties: [
     'link',
     [
