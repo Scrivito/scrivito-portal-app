@@ -1,4 +1,4 @@
-import { provideComponent, styleTagProps } from 'scrivito'
+import { provideComponent, styleTagProps, WidgetTag } from 'scrivito'
 import { IconComponent } from '../../Components/Icon'
 import { InPlaceEditingPlaceholder } from '../../Components/InPlaceEditingPlaceholder'
 import { isIconWidget } from '../IconWidget/IconWidgetClass'
@@ -16,7 +16,7 @@ provideComponent(IconContainerWidget, ({ widget }) => {
   }
 
   return (
-    <ul>
+    <WidgetTag tag="ul" withStyle>
       {iconList.map((iconListItem) => (
         // The list renders its IconWidgets itself, without their WidgetTag.
         <li
@@ -33,6 +33,6 @@ provideComponent(IconContainerWidget, ({ widget }) => {
           />
         </li>
       ))}
-    </ul>
+    </WidgetTag>
   )
 })
