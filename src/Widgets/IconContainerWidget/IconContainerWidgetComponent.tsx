@@ -16,13 +16,16 @@ provideComponent(IconContainerWidget, ({ widget }) => {
   }
 
   return (
-    <ul className="list-inline mb-0">
+    <ul>
       {iconList.map((iconListItem) => {
         const link = iconListItem.get('link')
         if (!isLinkOrNull(link)) return null
 
         return (
-          <li className="list-inline-item px-2" key={iconListItem.id()}>
+          <li
+            className="inline-block px-2 not-last:mr-2"
+            key={iconListItem.id()}
+          >
             <IconComponent
               icon={ensureString(iconListItem.get('icon'))}
               size={ensureString(iconListItem.get('size') || 'bi-2x')}
