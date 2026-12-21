@@ -628,6 +628,27 @@
   }
 }
 
+/* Focus outline
+ ================================================== */
+
+@layer base {
+  #app-wrapper {
+    :focus-visible {
+      outline: 3px solid hsl(from var(--color-portal-primary) h s calc(l + 8));
+      outline-offset: 2px;
+      border-radius: 5px;
+      box-shadow: none;
+    }
+
+    /* Inside the element, where an outside outline would be clipped, e.g. by the card's overflow-hidden */
+    .card > a:focus-visible,
+    .card-body:focus-visible,
+    .nav-bordered li a:focus-visible {
+      outline-offset: -2px;
+    }
+  }
+}
+
 /* Headline colors
  ================================================== */
 
