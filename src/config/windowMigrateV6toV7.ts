@@ -4,6 +4,8 @@ import { ButtonWidget } from '../Widgets/ButtonWidget/ButtonWidgetClass'
 import { CardWidget } from '../Widgets/CardWidget/CardWidgetClass'
 import { CheckoutButtonWidget } from '../Widgets/CheckoutButtonWidget/CheckoutButtonWidgetClass'
 import { HeadlineWidget } from '../Widgets/HeadlineWidget/HeadlineWidgetClass'
+import { IconContainerWidget } from '../Widgets/IconContainerWidget/IconContainerWidgetClass'
+import { IconWidget } from '../Widgets/IconWidget/IconWidgetClass'
 import { ImageWidget } from '../Widgets/ImageWidget/ImageWidgetClass'
 import { LogInButtonWidget } from '../Widgets/LogInButtonWidget/LogInButtonWidgetClass'
 import { SectionWidget } from '../Widgets/SectionWidget/SectionWidgetClass'
@@ -48,6 +50,7 @@ function migrateWidget(widget: Widget, portalRadius: string) {
   migrateButtonWidgets(widget)
   migrateCardWidget(widget, portalRadius)
   migrateHeadlineWidget(widget)
+  migrateIconWidget(widget)
   migrateImageWidget(widget, portalRadius)
   migrateSectionWidget(widget)
   migrateSpaceWidget(widget)
@@ -295,6 +298,40 @@ function migrateHeadlineWidget(widget: Widget) {
     margin: null,
     uppercase: false,
   })
+}
+
+/** Font sizes of the former bi-*x size classes, relative to the parent */
+const ICON_FONT_SIZE = {
+  'bi-1x': '100%',
+  'bi-2x': '150%',
+  'bi-3x': '200%',
+  'bi-4x': '250%',
+  'bi-5x': '300%',
+} as const
+
+function migrateIconWidget(widget: Widget) {
+  if (!(widget instanceof IconWidget)) return
+
+  const alignment = widget.get('alignment') as string | null
+  const size = widget.get('size') as keyof typeof ICON_FONT_SIZE | null
+  if (!alignment && !size) return
+
+  // An icon list ignored the alignment of its icons.
+  let style = widget.get('style') as MigrationStyle
+  if (
+    (alignment === 'center' || alignment === 'right') &&
+    !(widget.container() instanceof IconContainerWidget)
+  ) {
+    style = style.set('textAlign', alignment)
+  }
+
+  // bi-2x is the icon's default, which needs no explicit style.
+  let iconStyle = widget.get('iconStyle') as MigrationStyle
+  if (size && size !== 'bi-2x') {
+    iconStyle = iconStyle.set('fontSize', ICON_FONT_SIZE[size])
+  }
+
+  widget.update({ alignment: null, iconStyle, size: null, style })
 }
 
 function migrateImageWidget(widget: Widget, portalRadius: string) {

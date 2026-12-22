@@ -1,17 +1,26 @@
 import { createContext } from 'react'
-import { ContentTag, provideComponent } from 'scrivito'
+import { ContentTag, provideComponent, Style } from 'scrivito'
 import { TickListWidget } from './TickListWidgetClass'
-import './TickListWidget.scss'
 
-export const TickListIconContext = createContext('')
+export const TickListIconContext = createContext<{
+  icon: string
+  iconStyle: Style | null
+}>({ icon: '', iconStyle: null })
 
 provideComponent(TickListWidget, ({ widget }) => (
-  <TickListIconContext value={widget.get('icon') || 'bi-check'}>
+  <TickListIconContext
+    value={{
+      icon: widget.get('icon') || 'bi-check',
+      iconStyle: widget.get('iconStyle'),
+    }}
+  >
     <ContentTag
       tag="ul"
-      className="tick-list-widget list-unstyled"
+      role="list" // Safari drops the list semantics of lists without list-style
+      className="mb-[0.7rem]"
       content={widget}
       attribute="items"
+      withStyle
     />
   </TickListIconContext>
 ))
