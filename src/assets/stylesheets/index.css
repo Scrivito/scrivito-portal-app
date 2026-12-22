@@ -176,6 +176,10 @@
     box-shadow: var(--shadow-portal);
   }
 
+  .card > a {
+    @apply no-underline;
+  }
+
   .card-body {
     @apply relative z-[1] flex-auto p-8;
   }
@@ -304,6 +308,7 @@
 
   .dropdown-item,
   .nav-link {
+    @apply no-underline;
     font-family: var(--font-portal-headline);
     font-weight: var(--font-weight-portal-headline);
   }
@@ -399,7 +404,7 @@
 
 @layer components {
   .btn-portal {
-    @apply rounded-portal inline-block cursor-pointer border border-transparent px-3 py-1.5 text-center align-middle text-base leading-normal transition-all duration-200 ease-in-out select-none;
+    @apply rounded-portal inline-block cursor-pointer border border-transparent px-3 py-1.5 text-center align-middle text-base leading-normal no-underline transition-all duration-200 ease-in-out select-none;
     font-family: var(--font-portal-headline);
     font-weight: var(--font-weight-portal-headline);
 
@@ -614,8 +619,13 @@
     background-color: #fff;
   }
 
-  p {
+  p,
+  blockquote {
     @apply mb-4;
+  }
+
+  a {
+    @apply underline;
   }
 
   #root,

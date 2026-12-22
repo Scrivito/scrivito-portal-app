@@ -39,7 +39,12 @@ export const DefaultPageLayoutComponent = connect(
         </BackgroundWrapper>
 
         {!!page.get('layoutShowFooter') && (
-          <ContentTag tag="footer" content={page} attribute="layoutFooter" />
+          <ContentTag
+            tag="footer"
+            content={page}
+            attribute="layoutFooter"
+            className="[&_a]:no-underline"
+          />
         )}
       </>
     )
