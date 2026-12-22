@@ -7,6 +7,10 @@ import { TickListWidget } from './TickListWidgetClass'
 provideEditingConfig(TickListWidget, {
   title: 'Tick List',
   thumbnail,
+  attributes: {
+    iconStyle: { kind: 'inline', title: 'Icons' },
+    style: { title: 'List' },
+  },
   properties: [
     [
       'icon',

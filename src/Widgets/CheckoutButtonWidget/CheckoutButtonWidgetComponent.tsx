@@ -25,29 +25,17 @@ provideComponent(CheckoutButtonWidget, ({ widget }) => {
   const successMessage = widget.get('successMessage')
   const errorMessage = getErrorMessage()
 
-  const buttonClassNames = ['btn-portal']
-  const widgetTagClassNames: string[] = []
-
   const buttonColor = widget.get('buttonColor') || 'btn-primary'
-  buttonClassNames.push(buttonColorClassName(buttonColor))
-
-  const buttonSize = widget.get('buttonSize') || 'medium'
-  if (buttonSize === 'small') buttonClassNames.push('px-2', 'py-1', 'text-sm')
-  if (buttonSize === 'large') buttonClassNames.push('px-4', 'py-2', 'text-xl')
-
-  const alignment = widget.get('alignment')
-  if (alignment === 'block') buttonClassNames.push('w-full')
-  if (alignment === 'center') widgetTagClassNames.push('text-center')
-  if (alignment === 'right') widgetTagClassNames.push('text-right')
 
   return (
-    <WidgetTag className={widgetTagClassNames.join(' ')}>
+    <WidgetTag withStyle>
       <InPlaceEditingOff>
         <ContentTag
           content={widget}
           attribute="buttonText"
           tag="button"
-          className={buttonClassNames.join(' ')}
+          className={`btn-portal ${buttonColorClassName(buttonColor)}`}
+          withStyle={widget.get('buttonStyle')}
           disabled={isSubmitting}
           onClick={onClick}
         />

@@ -4,8 +4,10 @@ import {
   LinkTag,
   ContentTag,
   isInPlaceEditingActive,
+  styleTagProps,
 } from 'scrivito'
 import { DownloadCardWidget } from './DownloadCardWidgetClass'
+import { backgroundClassName } from '../../utils/theme/backgroundClassName'
 
 provideComponent(DownloadCardWidget, ({ widget }) => {
   return (
@@ -13,33 +15,40 @@ provideComponent(DownloadCardWidget, ({ widget }) => {
       <ContentTag
         content={widget}
         attribute="label"
-        className="text-bold text-extra-small text-uppercase"
+        className="text-[0.65rem] font-bold uppercase"
       />
-      <div className="card mb-4 bg-white">
+      <div
+        className={`card mb-6 ${backgroundClassName('white')}`}
+        {...styleTagProps(widget)}
+      >
         <LinkTag to={widget.get('link')} draggable={!isInPlaceEditingActive()}>
           <div className="card-body p-2">
-            <div className="d-flex">
+            <div className="flex">
               <div className="px-2">
-                <div className="d-flex h-100">
+                <div className="flex h-full">
                   <i
                     className={`bi ${
                       widget.get('icon') || 'bi-filetype-pdf'
-                    } bi-4x m-auto`}
+                    } m-auto text-[2.5em] leading-none text-inherit`}
                     aria-hidden="true"
                   ></i>
                 </div>
               </div>
-              <div className="flex-grow-1">
-                <ContentTag content={widget} attribute="title" className="h6" />
+              <div className="grow">
+                <ContentTag
+                  content={widget}
+                  attribute="title"
+                  className="h6 text-[1em] text-inherit"
+                />
                 <ContentTag
                   content={widget}
                   attribute="subtitle"
-                  className="text-bold text-small text-uppercase"
+                  className="text-[0.75em] font-bold uppercase"
                 />
                 <ContentTag
                   content={widget}
                   attribute="details"
-                  className="text-bold text-extra-small text-uppercase"
+                  className="text-[0.65em] font-bold uppercase"
                 />
               </div>
             </div>
