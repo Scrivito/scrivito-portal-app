@@ -31,7 +31,6 @@ provideComponent(DownloadCardWidget, ({ widget }) => {
                       widget.get('icon') || 'bi-filetype-pdf'
                     } m-auto text-[2.5em] leading-none text-inherit`}
                     aria-hidden="true"
-                    {...styleTagProps(widget.get('iconStyle'))}
                   ></i>
                 </div>
               </div>
