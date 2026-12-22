@@ -16,10 +16,10 @@ provideComponent(IconContainerWidget, ({ widget }) => {
   }
 
   return (
-    <WidgetTag tag="ul" withStyle>
+    <WidgetTag withStyle>
       {iconList.map((iconListItem) => (
         // The list renders its IconWidgets itself, without their WidgetTag.
-        <li
+        <div
           className="inline-block px-2 not-last:mr-2"
           key={iconListItem.id()}
           {...styleTagProps(iconListItem)}
@@ -31,7 +31,7 @@ provideComponent(IconContainerWidget, ({ widget }) => {
             link={iconListItem.get('link')}
             withStyle={iconListItem.get('iconStyle')}
           />
-        </li>
+        </div>
       ))}
     </WidgetTag>
   )
