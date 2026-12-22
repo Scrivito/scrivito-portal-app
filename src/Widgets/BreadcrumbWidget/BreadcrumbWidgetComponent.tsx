@@ -15,7 +15,9 @@ provideComponent(BreadcrumbWidget, () => {
       <ol className="breadcrumb m-1">
         {breadcrumbItems.map((obj) => (
           <li className="breadcrumb-item" key={obj.id()}>
-            <LinkTag to={obj}>{objTitle(obj)}</LinkTag>
+            <LinkTag to={obj} className="no-underline">
+              {objTitle(obj)}
+            </LinkTag>
           </li>
         ))}
         <li className="breadcrumb-item active">{objTitle(currentPageObj)}</li>

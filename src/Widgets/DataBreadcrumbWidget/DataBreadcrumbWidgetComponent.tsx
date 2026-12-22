@@ -53,7 +53,9 @@ function BreadcrumbItem({
 
   return (
     <li className="breadcrumb-item">
-      <LinkTag to={item}>{label}</LinkTag>
+      <LinkTag to={item} className="no-underline">
+        {label}
+      </LinkTag>
     </li>
   )
 }

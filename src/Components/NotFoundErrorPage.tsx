@@ -93,7 +93,12 @@ const NotFound = connect(function NotFound() {
         attribute="siteNotFound"
       />
       {!!root.get('layoutShowFooter') && (
-        <ContentTag tag="footer" content={root} attribute="layoutFooter" />
+        <ContentTag
+          tag="footer"
+          content={root}
+          attribute="layoutFooter"
+          className="[&_a]:no-underline"
+        />
       )}
     </>
   )
