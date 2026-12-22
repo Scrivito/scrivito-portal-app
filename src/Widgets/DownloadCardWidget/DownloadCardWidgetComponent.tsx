@@ -36,16 +36,20 @@ provideComponent(DownloadCardWidget, ({ widget }) => {
                 </div>
               </div>
               <div className="grow">
-                <ContentTag content={widget} attribute="title" className="h6" />
+                <ContentTag
+                  content={widget}
+                  attribute="title"
+                  className="h6 text-[1em] text-inherit"
+                />
                 <ContentTag
                   content={widget}
                   attribute="subtitle"
-                  className="text-[0.75rem] font-bold uppercase"
+                  className="text-[0.75em] font-bold uppercase"
                 />
                 <ContentTag
                   content={widget}
                   attribute="details"
-                  className="text-[0.65rem] font-bold uppercase"
+                  className="text-[0.65em] font-bold uppercase"
                 />
               </div>
             </div>
