@@ -25,7 +25,11 @@ provideComponent(ColumnContainerWidget, ({ widget }) => {
     }
   } else {
     classNames.push('grid', 'grid-cols-12')
-    if (!widget.get('disableGutters')) classNames.push('gap-x-6')
+    if (!widget.get('disableGutters')) {
+      // Usually 1.5rem. The grid always has 11 gaps, even with stacked columns,
+      // so a fixed gap would make it overflow containers narrower than 264px.
+      classNames.push('gap-x-[min(1.5rem,100%/12)]')
+    }
   }
 
   return (
