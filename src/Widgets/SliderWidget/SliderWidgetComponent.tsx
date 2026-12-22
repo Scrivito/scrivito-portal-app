@@ -80,7 +80,10 @@ provideComponent(SliderWidget, ({ widget }) => {
       </div>
 
       {showControls && (
-        // Not on the root: Transparent slides would inherit the text color.
+        // Sets the active slide's text color for the controls only, instead of
+        // setting it on the WidgetTag. Otherwise, a transparent slide would inherit
+        // the active slide's text color (e.g. white) while sliding out and lose the
+        // text color of the surrounding section.
         <div className={controlColorClassName}>
           <button
             type="button"
