@@ -619,7 +619,8 @@
     background-color: #fff;
   }
 
-  p {
+  p,
+  blockquote {
     @apply mb-4;
   }
 
