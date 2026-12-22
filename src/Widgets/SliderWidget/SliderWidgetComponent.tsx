@@ -129,7 +129,8 @@ const Slide = connect(function Slide({
   const togglePlayPauseRef = useRef<TogglePlayPauseRef>(null)
 
   return (
-    // The video's own play/pause button provides keyboard access.
+    // Clicking the slide toggles its background video, if it has one. Keyboard
+    // users can use the play/pause button rendered by ImageOrVideo instead.
     // eslint-disable-next-line jsx-a11y-x/no-static-element-interactions, jsx-a11y-x/click-events-have-key-events
     <div
       // embla only moves inactive slides off-screen, so hide them from
