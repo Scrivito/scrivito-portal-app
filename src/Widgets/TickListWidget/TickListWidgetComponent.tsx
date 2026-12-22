@@ -16,6 +16,7 @@ provideComponent(TickListWidget, ({ widget }) => (
   >
     <ContentTag
       tag="ul"
+      role="list" // Safari drops the list semantics of lists without list-style
       className="mb-[0.7rem]"
       content={widget}
       attribute="items"
