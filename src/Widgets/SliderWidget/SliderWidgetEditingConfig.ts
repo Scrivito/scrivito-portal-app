@@ -40,4 +40,18 @@ provideEditingConfig(SliderWidget, {
     controls: true,
     slides: [new SlideWidget({}), new SlideWidget({})],
   },
+  validations: [
+    [
+      'slides',
+
+      (slides) => {
+        if (Array.isArray(slides) && slides.length < 2) {
+          return {
+            message: 'The slider should have at least two slides.',
+            severity: 'warning',
+          }
+        }
+      },
+    ],
+  ],
 })
