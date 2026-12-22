@@ -1,4 +1,5 @@
 import {
+  connect,
   ContentTag,
   isInPlaceEditingActive,
   provideComponent,
@@ -10,7 +11,10 @@ import useEmblaCarousel, {
 import Autoplay from 'embla-carousel-autoplay'
 import { useEffect, useRef, useState } from 'react'
 import { SliderWidget } from './SliderWidgetClass'
-import { isSlideWidgetInstance } from '../SlideWidget/SlideWidgetClass'
+import {
+  isSlideWidgetInstance,
+  type SlideWidgetInstance,
+} from '../SlideWidget/SlideWidgetClass'
 import { ImageOrVideo, TogglePlayPauseRef } from '../../Components/ImageOrVideo'
 import { backgroundClassName } from '../../utils/theme/backgroundClassName'
 import { useMotionPreference } from '../../hooks/useMotionPreference'
@@ -20,7 +24,6 @@ provideComponent(SliderWidget, ({ widget }) => {
   const motionPreferred = useMotionPreference()
   const autoplay = widget.get('autoplay')
   const intervalMs = Math.round((widget.get('autoplayInterval') ?? 5) * 1000)
-  const togglePlayPauseRef = useRef<TogglePlayPauseRef>(null)
 
   const slides = widget.get('slides').filter(isSlideWidgetInstance)
   // With a single slide, the controls would lead nowhere.
@@ -66,24 +69,12 @@ provideComponent(SliderWidget, ({ widget }) => {
       >
         <div className="flex min-h-[inherit] touch-pan-y items-start">
           {slides.map((item, index) => (
-            // The video's own play/pause button provides keyboard access.
-            // eslint-disable-next-line jsx-a11y-x/no-static-element-interactions, jsx-a11y-x/click-events-have-key-events
-            <div
+            <Slide
               key={item.id()}
-              // embla only moves inactive slides off-screen, so hide them from
-              // assistive technology and keyboard focus, as display: none did.
-              inert={index !== selectedIndex}
-              className={`slider-widget-slide ${showControls ? 'has-controls' : ''} ${backgroundClassName(item.get('backgroundColor') || 'transparent')}`}
-              onClick={(e) => togglePlayPauseRef.current?.togglePlayPause(e)}
-            >
-              <ImageOrVideo
-                widget={item}
-                attribute="background"
-                togglePlayPauseRef={togglePlayPauseRef}
-              />
-
-              <ContentTag content={item} attribute="content" />
-            </div>
+              slide={item}
+              isActive={index === selectedIndex}
+              showControls={showControls}
+            />
           ))}
         </div>
       </div>
@@ -123,6 +114,38 @@ provideComponent(SliderWidget, ({ widget }) => {
         </div>
       )}
     </WidgetTag>
+  )
+})
+
+const Slide = connect(function Slide({
+  slide,
+  isActive,
+  showControls,
+}: {
+  slide: SlideWidgetInstance
+  isActive: boolean
+  showControls: boolean
+}) {
+  const togglePlayPauseRef = useRef<TogglePlayPauseRef>(null)
+
+  return (
+    // The video's own play/pause button provides keyboard access.
+    // eslint-disable-next-line jsx-a11y-x/no-static-element-interactions, jsx-a11y-x/click-events-have-key-events
+    <div
+      // embla only moves inactive slides off-screen, so hide them from
+      // assistive technology and keyboard focus, as display: none did.
+      inert={!isActive}
+      className={`slider-widget-slide ${showControls ? 'has-controls' : ''} ${backgroundClassName(slide.get('backgroundColor') || 'transparent')}`}
+      onClick={(e) => togglePlayPauseRef.current?.togglePlayPause(e)}
+    >
+      <ImageOrVideo
+        widget={slide}
+        attribute="background"
+        togglePlayPauseRef={togglePlayPauseRef}
+      />
+
+      <ContentTag content={slide} attribute="content" />
+    </div>
   )
 })
 
