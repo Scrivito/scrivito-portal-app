@@ -104,22 +104,6 @@
   --shadow-portal: 0 0.375rem 1.5rem 0 rgba(140, 152, 164, 0.25);
 }
 
-#app-wrapper {
-  a:focus-visible,
-  .btn:focus-visible,
-  :focus-visible {
-    outline: 3px solid var(--bs-primary-lighten) !important;
-    outline-offset: 2px !important;
-    border-radius: 5px;
-    box-shadow: none !important;
-  }
-  .card > a:focus-visible,
-  .card-body:focus-visible,
-  .nav-bordered li a:focus-visible {
-    outline-offset: -2px !important;
-  }
-}
-
 .input-group {
   .btn {
     border-radius: var(--radius-portal);

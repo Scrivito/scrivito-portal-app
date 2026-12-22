@@ -431,7 +431,7 @@
       @apply border-[var(--btn-color-darken)] bg-[var(--btn-color-darken)];
     }
     &:focus-visible {
-      @apply border-[var(--btn-color-lighten)] bg-[var(--btn-color-lighten)] ring-2 ring-[var(--btn-color)]/50 outline-none;
+      @apply border-[var(--btn-color-lighten)] bg-[var(--btn-color-lighten)];
     }
     &:disabled,
     &.disabled {
@@ -453,7 +453,7 @@
       @apply border-[var(--btn-color-darken)] bg-[var(--btn-color-darken)];
     }
     &:focus-visible {
-      @apply border-[var(--btn-color-lighten)] bg-[var(--btn-color-lighten)] ring-2 ring-[var(--btn-color)]/50 outline-none;
+      @apply border-[var(--btn-color-lighten)] bg-[var(--btn-color-lighten)];
     }
     &:disabled,
     &.disabled {
@@ -475,7 +475,7 @@
       @apply border-[var(--btn-color-darken)] bg-[var(--btn-color-darken)] text-[color:var(--color-on-portal-primary)];
     }
     &:focus-visible {
-      @apply border-[var(--btn-color-lighten)] bg-[var(--btn-color-lighten)] text-[color:var(--color-on-portal-primary)] ring-2 ring-[var(--btn-color)]/50 outline-none;
+      @apply border-[var(--btn-color-lighten)] bg-[var(--btn-color-lighten)] text-[color:var(--color-on-portal-primary)];
     }
     &:disabled,
     &.disabled {
@@ -497,7 +497,7 @@
       @apply border-[var(--btn-color-darken)] bg-[var(--btn-color-darken)] text-[color:var(--color-on-portal-secondary)];
     }
     &:focus-visible {
-      @apply border-[var(--btn-color-lighten)] bg-[var(--btn-color-lighten)] text-[color:var(--color-on-portal-secondary)] ring-2 ring-[var(--btn-color)]/50 outline-none;
+      @apply border-[var(--btn-color-lighten)] bg-[var(--btn-color-lighten)] text-[color:var(--color-on-portal-secondary)];
     }
     &:disabled,
     &.disabled {
@@ -519,7 +519,7 @@
       @apply border-[var(--btn-color-darken)] bg-[var(--btn-color-darken)] text-[color:var(--color-on-portal-danger)];
     }
     &:focus-visible {
-      @apply border-[var(--btn-color-lighten)] bg-[var(--btn-color-lighten)] text-[color:var(--color-on-portal-danger)] ring-2 ring-[var(--btn-color)]/50 outline-none;
+      @apply border-[var(--btn-color-lighten)] bg-[var(--btn-color-lighten)] text-[color:var(--color-on-portal-danger)];
     }
     &:disabled,
     &.disabled {
@@ -541,7 +541,7 @@
       @apply border-[var(--btn-color-darken)] bg-[var(--btn-color-darken)];
     }
     &:focus-visible {
-      @apply border-[var(--btn-color-lighten)] bg-[var(--btn-color-lighten)] ring-2 ring-[var(--btn-color)]/50 outline-none;
+      @apply border-[var(--btn-color-lighten)] bg-[var(--btn-color-lighten)];
     }
     &:disabled,
     &.disabled {
@@ -625,6 +625,27 @@
 
   main {
     @apply flex-1;
+  }
+}
+
+/* Focus outline
+ ================================================== */
+
+@layer base {
+  #app-wrapper {
+    :focus-visible {
+      outline: 3px solid hsl(from var(--color-portal-primary) h s calc(l + 8));
+      outline-offset: 2px;
+      border-radius: 5px;
+      box-shadow: none;
+    }
+
+    /* Inside the element, where an outside outline would be clipped, e.g. by the card's overflow-hidden */
+    .card > a:focus-visible,
+    .card-body:focus-visible,
+    .nav-bordered li a:focus-visible {
+      outline-offset: -2px;
+    }
   }
 }
 
