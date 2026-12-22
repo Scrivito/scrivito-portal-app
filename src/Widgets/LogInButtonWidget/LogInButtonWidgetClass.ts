@@ -3,7 +3,7 @@ import { provideWidgetClass } from 'scrivito'
 export const LogInButtonWidget = provideWidgetClass('LogInButtonWidget', {
   attributes: {
     title: 'string',
-    alignment: ['enum', { values: ['left', 'center', 'right', 'block'] }],
+    alignment: ['enum', { values: ['left', 'center', 'right', 'block'] }], // TODO: Remove after v7 migration
     buttonColor: [
       'enum',
       {
@@ -15,6 +15,8 @@ export const LogInButtonWidget = provideWidgetClass('LogInButtonWidget', {
         ],
       },
     ],
-    buttonSize: ['enum', { values: ['small', 'medium', 'large'] }],
+    buttonSize: ['enum', { values: ['small', 'medium', 'large'] }], // TODO: Remove after v7 migration
+    buttonStyle: 'style',
+    style: 'style',
   },
 })

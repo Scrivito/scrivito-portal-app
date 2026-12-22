@@ -1,8 +1,11 @@
 import { load, Obj, type Style, type Widget } from 'scrivito'
 import { isHomepage } from '../Objs/Homepage/HomepageObjClass'
+import { ButtonWidget } from '../Widgets/ButtonWidget/ButtonWidgetClass'
 import { CardWidget } from '../Widgets/CardWidget/CardWidgetClass'
+import { CheckoutButtonWidget } from '../Widgets/CheckoutButtonWidget/CheckoutButtonWidgetClass'
 import { HeadlineWidget } from '../Widgets/HeadlineWidget/HeadlineWidgetClass'
 import { ImageWidget } from '../Widgets/ImageWidget/ImageWidgetClass'
+import { LogInButtonWidget } from '../Widgets/LogInButtonWidget/LogInButtonWidgetClass'
 import { SectionWidget } from '../Widgets/SectionWidget/SectionWidgetClass'
 import { SpaceWidget } from '../Widgets/SpaceWidget/SpaceWidgetClass'
 import { TextWidget } from '../Widgets/TextWidget/TextWidgetClass'
@@ -42,6 +45,7 @@ async function migrateV6toV7() {
 }
 
 function migrateWidget(widget: Widget, portalRadius: string) {
+  migrateButtonWidgets(widget)
   migrateCardWidget(widget, portalRadius)
   migrateHeadlineWidget(widget)
   migrateImageWidget(widget, portalRadius)
@@ -82,6 +86,65 @@ const PADDING = {
   'p-4': '1.5rem',
   'p-5': '3rem',
 } as const
+
+function migrateButtonWidgets(widget: Widget) {
+  if (
+    ![ButtonWidget, CheckoutButtonWidget, LogInButtonWidget].some(
+      (widgetClass) => widget instanceof widgetClass,
+    )
+  ) {
+    return
+  }
+
+  const alignment = widget.get('alignment') as string | null
+  const buttonSize = widget.get('buttonSize') as string | null
+  if (!alignment && !buttonSize) return
+
+  // left is the button's default, which needs no explicit style.
+  let style = widget.get('style') as MigrationStyle
+  if (alignment === 'center' || alignment === 'right') {
+    style = style.set('textAlign', alignment)
+  }
+
+  widget.update({
+    alignment: null,
+    buttonSize: null,
+    buttonStyle: migrateButtonStyle(widget, {
+      fullWidth: alignment === 'block',
+      buttonSize,
+    }),
+    style,
+  })
+}
+
+/** Padding and font size of the former small and large button sizes */
+const BUTTON_SIZE = {
+  small: { paddingX: '0.5rem', paddingY: '0.25rem', fontSize: '0.875rem' },
+  large: { paddingX: '1rem', paddingY: '0.5rem', fontSize: '1.25rem' },
+} as const
+
+/** The widget's buttonStyle with the former full width and button size */
+function migrateButtonStyle(
+  widget: Widget,
+  { fullWidth, buttonSize }: { fullWidth: boolean; buttonSize: string | null },
+): MigrationStyle {
+  let style = widget.get('buttonStyle') as MigrationStyle
+  if (fullWidth) style = style.set('width', '100%')
+
+  // medium is the button's default via the btn-portal class, which needs no
+  // explicit style.
+  if (buttonSize === 'small' || buttonSize === 'large') {
+    const { paddingX, paddingY, fontSize } = BUTTON_SIZE[buttonSize]
+    style = style
+      .set('paddingTop', paddingY)
+      .set('paddingRight', paddingX)
+      .set('paddingBottom', paddingY)
+      .set('paddingLeft', paddingX)
+      .set('fontSize', fontSize)
+  }
+
+  return style
+}
 
 function migrateCardWidget(widget: Widget, portalRadius: string) {
   if (!(widget instanceof CardWidget)) return

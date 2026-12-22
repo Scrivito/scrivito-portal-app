@@ -6,16 +6,6 @@ provideEditingConfig(ButtonWidget, {
   title: 'Button',
   thumbnail: Thumbnail,
   attributes: {
-    alignment: {
-      title: 'Alignment',
-      description: 'Default: Left',
-      values: [
-        { value: 'left', title: 'Left' },
-        { value: 'center', title: 'Center' },
-        { value: 'right', title: 'Right' },
-        { value: 'block', title: 'Full width' },
-      ],
-    },
     buttonColor: {
       title: 'Button color',
       description: 'Default: Primary color',
@@ -26,20 +16,16 @@ provideEditingConfig(ButtonWidget, {
         { value: 'btn-outline-secondary', title: 'Secondary outline color' },
       ],
     },
-    buttonSize: {
-      title: 'Button size',
-      description: 'Default: medium',
-    },
+    buttonStyle: { title: 'Button' },
+    style: { title: 'Container' },
     target: {
       title: 'Target',
       description: 'The target and text of the button.',
     },
   },
-  properties: ['target', 'alignment', 'buttonColor', 'buttonSize'],
+  properties: ['target', 'buttonColor'],
   initialContent: {
-    alignment: 'left',
     buttonColor: 'btn-primary',
-    buttonSize: 'medium',
   },
   validations: [
     [

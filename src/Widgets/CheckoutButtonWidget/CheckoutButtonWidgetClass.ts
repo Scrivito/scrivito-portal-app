@@ -4,7 +4,7 @@ export const CheckoutButtonWidget = provideWidgetClass('CheckoutButtonWidget', {
   attributes: {
     buttonText: 'string',
     successMessage: 'string',
-    alignment: ['enum', { values: ['left', 'center', 'right', 'block'] }],
+    alignment: ['enum', { values: ['left', 'center', 'right', 'block'] }], // TODO: Remove after v7 migration
     buttonColor: [
       'enum',
       {
@@ -16,6 +16,8 @@ export const CheckoutButtonWidget = provideWidgetClass('CheckoutButtonWidget', {
         ],
       },
     ],
-    buttonSize: ['enum', { values: ['small', 'medium', 'large'] }],
+    buttonSize: ['enum', { values: ['small', 'medium', 'large'] }], // TODO: Remove after v7 migration
+    buttonStyle: 'style',
+    style: 'style',
   },
 })
