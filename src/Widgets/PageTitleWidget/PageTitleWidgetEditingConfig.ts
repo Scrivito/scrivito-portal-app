@@ -23,6 +23,7 @@ provideEditingConfig(PageTitleWidget, {
         { value: 'danger', title: 'Danger' },
       ],
     },
+    style: { kind: 'inline' },
   },
   properties: ['backgroundColor'],
   initialContent: {
