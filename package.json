@@ -44,7 +44,7 @@
     "@eslint-react/eslint-plugin": "^5.30.4",
     "@eslint/js": "^10.0.1",
     "@honeybadger-io/rollup-plugin": "^5.11.1",
-    "@lhci/cli": "^0.16.1",
+    "@lhci/cli": "^0.18.0",
     "@stylistic/eslint-plugin": "^6.0.1",
     "@types/jsontoxml": "^1.0.6",
     "@types/lodash-es": "^4.17.12",
